@@ -159,5 +159,91 @@ window.SITE={
 ],
 "news":[
 {"d":"2026","type":"paper","t":{"en":"Fuzzy distributed observer-based containment control for nonlinear fractional-order multi-agent systems with mixed time-varying delays and cyber attack resilience"},"x":{"en":"Published in Cybernetics and Systems.","ar":"نُشر في مجلة Cybernetics and Systems."},"url":"https://doi.org/10.1080/01969722.2025.2548525"}
-]
+],
+"areas":[
+{"k":"mas","icon":"network","color":"indigo","en":{"t":"Multi-agent systems & control","d":"Consensus, containment and formation control of networked agents: UAVs, vehicle platoons and smart grids."},"ar":{"t":"الأنظمة متعددة الوكلاء والتحكم","d":"الإجماع والاحتواء والتشكيل في الشبكات: الطائرات المسيّرة وقوافل المركبات والشبكات الذكية."},"kw":"multi-?agent|consensus|containment|platoon|\\bformation|\\bUAV|smart grid|microgrid|sliding mode|\\bILC\\b"},
+{"k":"frac","icon":"curves","color":"teal","en":{"t":"Fractional calculus","d":"Caputo, Riemann–Liouville and Hilfer operators; existence, stability and controllability of fractional systems."},"ar":{"t":"التفاضل والتكامل الكسري","d":"مؤثرات كابوتو وريمان-ليوفيل وهيلفر؛ الوجود والاستقرار وقابلية التحكم للأنظمة الكسرية."},"kw":"fraction|Caputo|Hilfer|Riemann"},
+{"k":"sec","icon":"shield","color":"red","en":{"t":"Resilient & secure control","d":"Event-triggered and fault-tolerant designs under DoS, false-data-injection and Byzantine attacks."},"ar":{"t":"التحكم المرن والآمن","d":"تصاميم مقادة بالأحداث ومتحملة للأعطال في وجه هجمات حجب الخدمة وحقن البيانات الزائفة."},"kw":"attack|\\bDoS\\b|resilien|fault|Byzantine|secure|cyber|event-trigger|event-based|hostile"},
+{"k":"graph","icon":"hexagon","color":"green","en":{"t":"Graph theory & chemical graphs","d":"Domination, topological indices, M-polynomials and graph entropy of molecules and nanostructures."},"ar":{"t":"نظرية المخططات والمخططات الكيميائية","d":"الهيمنة والمؤشرات الطوبولوجية وكثيرات الحدود والإنتروبيا للجزيئات والبنى النانوية."},"kw":"graph|\\bind(?:ex|ices)\\b|polynomial|domination|Zagreb|dendrimer|topological|structur|descriptor"},
+{"k":"de","icon":"wave","color":"amber","en":{"t":"Differential & functional equations","d":"Stochastic, delay and impulsive equations; Ulam–Hyers stability of functional equations."},"ar":{"t":"المعادلات التفاضلية والدالية","d":"المعادلات العشوائية والمتأخرة والنبضية؛ استقرار أولام-هايرز للمعادلات الدالية."},"kw":"differential equation|functional equation|evolution (?:equation|inclusion)|integroevolution|Ulam|Hyers|existence|controllability|impulsive|mild solution"},
+{"k":"model","icon":"peak","color":"magenta","en":{"t":"Mathematical modelling","d":"Epidemic models (COVID-19, dengue, HBV), gene regulation and nanofluid flow."},"ar":{"t":"النمذجة الرياضية","d":"نماذج الأوبئة (كوفيد-19، الضنك، التهاب الكبد B)، تنظيم الجينات وتدفق الموائع النانوية."},"kw":"epidemic|modell?ing|dengue|hepatitis|\\bgene\\b|nanofluid|nano-material|\\bflow\\b|decision-making"}
+],
+"heroTags":[
+{"en":"Graph theory","ar":"نظرية المخططات"},
+{"en":"Control theory","ar":"نظرية التحكم"},
+{"en":"Multi-agent systems","ar":"الأنظمة متعددة الوكلاء"},
+{"en":"Fractional calculus","ar":"التفاضل والتكامل الكسري"}
+],
+"links":[
+{"label":"ResearchGate","url":"https://www.researchgate.net/profile/Ammar-Alsinai","icon":"network"},
+{"label":"Scopus","url":"https://www.scopus.com/authid/detail.uri?authorId=57222957516","icon":"bars"},
+{"label":"Google Scholar","url":"https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en","icon":"book"}
+],
+"skills":[
+{"en":"Spectral graph theory"},
+{"en":"Algebraic graph theory"},
+{"en":"Domination in graphs"},
+{"en":"Topological indices"},
+{"en":"Graph entropy"},
+{"en":"Caputo derivative"},
+{"en":"Hilfer derivative"},
+{"en":"Fractional differential equations"},
+{"en":"Stochastic differential equations"},
+{"en":"Delay differential equations"},
+{"en":"Ulam–Hyers stability"},
+{"en":"Adaptive control"},
+{"en":"Sliding mode control"},
+{"en":"Event-triggered control"},
+{"en":"Fuzzy & neural control"},
+{"en":"Multi-agent systems"},
+{"en":"Nonlinear dynamics"},
+{"en":"Epidemic modelling"}
+],
+"bio":[
+{"en":"I am an applied mathematician working where graph theory, fractional calculus and control theory meet. I hold a Ph.D. in Mathematics from the University of Mysore, India, completed a postdoctoral position at Kuvempu University and a second doctorate in Applied Mathematics at C. V. Raman Global University.","ar":"أعمل في الرياضيات التطبيقية عند التقاء نظرية المخططات والتفاضل والتكامل الكسري ونظرية التحكم. حصلت على الدكتوراه في الرياضيات من جامعة ميسور بالهند، وأتممت زمالة ما بعد الدكتوراه في جامعة كوفيمبو، ودكتوراه ثانية في الرياضيات التطبيقية من جامعة سي. في. رامان العالمية."},
+{"en":"My recent work designs resilient controllers for fractional-order multi-agent systems: networks of drones, vehicles and smart-grid nodes that must reach consensus or containment despite time delays, faults and cyber attacks such as DoS and false data injection. Earlier work developed topological indices and graph polynomials for chemical and nanostructures, and models of epidemics such as COVID-19, dengue and hepatitis B.","ar":"تركز أبحاثي الحديثة على تصميم متحكمات مرنة للأنظمة متعددة الوكلاء ذات الرتبة الكسرية، مثل شبكات الطائرات المسيّرة والمركبات والشبكات الكهربائية الذكية، التي يجب أن تصل إلى الإجماع أو الاحتواء رغم التأخير الزمني والأعطال والهجمات السيبرانية. وفي أعمال سابقة طوّرت مؤشرات طوبولوجية وكثيرات حدود للمخططات لدراسة البنى الكيميائية والنانوية، ونماذج رياضية لأوبئة مثل كوفيد-19 وحمى الضنك والتهاب الكبد B."},
+{"en":"I have published more than 78 articles in Scopus and SCIE-indexed journals. I serve as an Academic Editor for the Journal of Mathematics (Wiley) and PLOS ONE, having handled over 72 manuscripts, and as a reviewer for more than 50 international journals. In teaching I aim to give students the tools to reach their goals, a love of learning and the habit of working together.","ar":"نشرت أكثر من 78 بحثاً في مجلات مفهرسة في سكوبس وSCIE. أعمل محرراً أكاديمياً في مجلة Journal of Mathematics (وايلي) ومجلة PLOS ONE، وتوليت أكثر من 72 مخطوطة، ومحكّماً لأكثر من 50 مجلة دولية. وفي التدريس أسعى لتزويد الطلاب بالأدوات التي توصلهم إلى أهدافهم، وغرس حب التعلم وروح العمل الجماعي."}
+],
+"facts":[
+{"k":{"en":"Position","ar":"الوظيفة"},"v":{"en":"Assistant Professor, Onaizah Colleges (since 2024)","ar":"أستاذ مساعد، كليات عنيزة (منذ 2024)"}},
+{"k":{"en":"Ph.D.","ar":"الدكتوراه"},"v":{"en":"Mathematics, University of Mysore, 2022","ar":"الرياضيات، جامعة ميسور، 2022"}},
+{"k":{"en":"Editor","ar":"محرر"},"v":{"en":"Journal of Mathematics (Wiley), PLOS ONE","ar":"Journal of Mathematics (وايلي)، PLOS ONE"}},
+{"k":{"en":"Languages","ar":"اللغات"},"v":{"en":"Arabic, English, Hindi","ar":"العربية، الإنجليزية، الهندية"}},
+{"k":{"en":"ORCID"},"v":{"en":"0000-0002-5221-0574"},"url":"https://orcid.org/0000-0002-5221-0574"},
+{"k":{"en":"WoS ResearcherID"},"v":{"en":"AAK-1025-2021"},"url":"https://www.webofscience.com/wos/author/record/AAK-1025-2021"},
+{"k":{"en":"Scopus ID"},"v":{"en":"57222957516"},"url":"https://www.scopus.com/authid/detail.uri?authorId=57222957516"}
+],
+"editorial":[
+{"name":"Journal of Mathematics (Wiley)","role":{"en":"Academic Editor","ar":"محرر أكاديمي"}},
+{"name":"PLOS ONE","role":{"en":"Academic Editor","ar":"محرر أكاديمي"}},
+{"name":"International Journal of Advancements in Mathematics","role":{"en":"Editorial Board Member","ar":"عضو هيئة التحرير"}},
+{"name":"Journal of Mathematical Analysis and Modeling","role":{"en":"Editorial Board Member","ar":"عضو هيئة التحرير"}}
+],
+"experience":[
+{"date":{"en":"2024 –"},"t":{"en":"Assistant Professor","ar":"أستاذ مساعد"},"s":{"en":"Department of Computer Science, Onaizah Colleges, Saudi Arabia","ar":"قسم علوم الحاسب، كليات عنيزة، السعودية"},"color":"red"},
+{"date":{"en":"2022 – 2023"},"t":{"en":"Postdoctoral Researcher","ar":"باحث ما بعد الدكتوراه"},"s":{"en":"Department of Mathematics, Kuvempu University, Shimoga, India","ar":"قسم الرياضيات، جامعة كوفيمبو، شيموغا، الهند"},"color":"teal"},
+{"date":{"en":"2023 – 2024"},"t":{"en":"Lecturer / Visiting Assistant Professor","ar":"محاضر / أستاذ مساعد زائر"},"s":{"en":"University of Lahore, Sargodha Campus, Pakistan. Co-supervised 8+ Master's theses","ar":"جامعة لاهور، فرع سرغودا، باكستان. شاركت في الإشراف على أكثر من 8 رسائل ماجستير"},"color":"indigo"},
+{"date":{"en":"2012 – 2016"},"t":{"en":"Lecturer in Mathematics","ar":"محاضر رياضيات"},"s":{"en":"National University, Yemen","ar":"الجامعة الوطنية، اليمن"},"color":"green"},
+{"date":{"en":"2009 – 2011"},"t":{"en":"Teacher of Mathematics and Physics","ar":"معلم رياضيات وفيزياء"},"s":{"en":"Al-Maqdad Secondary School, Ibb, Yemen","ar":"مدرسة المقداد الثانوية، إب، اليمن"},"color":"magenta"},
+{"date":{"en":"Awards","ar":"الجوائز"},"t":{"en":"Best Mathematics Teacher Award, 2022","ar":"جائزة أفضل معلم رياضيات، 2022"},"s":{"en":"Yemeni Government scholarships (ICCR India) for M.Sc. and Ph.D. studies in India","ar":"منح الحكومة اليمنية (ICCR الهند) لدراسة الماجستير والدكتوراه في الهند"},"color":"amber"}
+],
+"education":[
+{"date":{"en":"2022 – 2025"},"t":{"en":"Ph.D. Applied Mathematics","ar":"دكتوراه في الرياضيات التطبيقية"},"s":{"en":"C. V. Raman Global University, India","ar":"C. V. Raman Global University, India"}},
+{"date":{"en":"2019 – 2022"},"t":{"en":"Ph.D. Mathematics","ar":"دكتوراه في الرياضيات"},"s":{"en":"University of Mysore, India. Advisors: Anwar Alwardi, N. D. Soner","ar":"جامعة ميسور، الهند. المشرفان: أنور الوردي، ن. د. سونر"}},
+{"date":{"en":"2016 – 2018"},"t":{"en":"M.Sc. Mathematics","ar":"ماجستير في الرياضيات"},"s":{"en":"Savitribai Phule Pune University, India","ar":"جامعة سافيتريباي فولي بونه، الهند"}},
+{"date":{"en":"2015"},"t":{"en":"Postgraduate Diploma in Educational Planning and Supervision","ar":"دبلوم دراسات عليا في التخطيط والإشراف التربوي"},"s":{"en":"Ibb University, Yemen","ar":"جامعة إب، اليمن"}},
+{"date":{"en":"2010"},"t":{"en":"B.Sc. Computer Science","ar":"بكالوريوس علوم الحاسوب"},"s":{"en":"Ibb University, Yemen","ar":"جامعة إب، اليمن"}},
+{"date":{"en":"2008"},"t":{"en":"B.Sc. Mathematics (Faculty of Education)","ar":"بكالوريوس الرياضيات (كلية التربية)"},"s":{"en":"Ibb University, Yemen","ar":"جامعة إب، اليمن"}}
+],
+"profiles":[
+{"name":"Google Scholar","url":"https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en"},
+{"name":"ORCID","url":"https://orcid.org/0000-0002-5221-0574","note":"0000-0002-5221-0574"},
+{"name":"Scopus","url":"http://www.scopus.com/inward/authorDetails.url?authorID=57222957516","note":"57222957516"},
+{"name":"ResearchGate","url":"https://www.researchgate.net/profile/Ammar-Alsinai"},
+{"name":"Web of Science","url":"https://www.webofscience.com/wos/author/rid/AAK-1025-2021","note":"AAK-1025-2021"},
+{"name":"LinkedIn","url":"https://www.linkedin.com/in/dr-ammar-alsinai-6930241b9/"},
+{"name":"Semantic Scholar","url":"https://www.semanticscholar.org/author/Ammar-Alsinai/2332386467"},
+{"name":"Academia.edu","url":"https://uni-mysore.academia.edu/AmmarAlsinai"}
+],
+"contact":{"email":"aliiammar1985@gmail.com","phone":"+966550651591","whatsapp":"966550651591"}
 };

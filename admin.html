@@ -70,6 +70,29 @@ ol.steps li{margin-bottom:6px}
 #toast{position:fixed;inset-inline:16px;bottom:16px;max-width:620px;margin:0 auto;padding:14px 18px;border-radius:14px;color:#fff;background:var(--deep);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-weight:500;transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .25s,visibility .25s;z-index:20}
 #toast.show{transform:none;visibility:visible}
 #toast.ok{background:var(--ok)}#toast.err{background:var(--err)}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--teal2);text-decoration:none;font-weight:600}
+.ci{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.ci>.tx{flex:1 1 220px}
+.ib{display:flex;gap:4px;flex-wrap:wrap}
+.ib .btn{min-height:36px;padding:0 11px;font-size:13.5px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c,var(--teal));color:#fff}
+.ico svg{width:30px;height:22px}
+.ico.l{background:var(--tint);color:var(--teal2)}.ico.l svg{width:22px;height:22px}
+.ico.d{width:8px;height:34px;border-radius:4px}
+.cf{background:#f6fafb;border:1.5px solid var(--teal);border-radius:14px;padding:16px;margin:10px 0 14px}
+.icons{display:flex;flex-wrap:wrap;gap:8px}
+.icons label,.sw label{position:relative;margin:0;cursor:pointer}
+.icons input,.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.icons span{display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:#0e8a94;color:#fff;border:3px solid transparent}
+.icons.l span{background:#fff;color:var(--teal2);border-color:var(--rule)}
+.icons input:checked+span{border-color:var(--ver);box-shadow:0 0 0 3px #fff inset}
+.icons input:focus-visible+span,.sw input:focus-visible+span{outline:3px solid #ffb4a6;outline-offset:2px}
+.icons svg{width:34px;height:24px}.icons.l svg{width:22px;height:22px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw label{display:flex;align-items:center;gap:6px;font-weight:500;font-size:14px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid var(--rule);background:#fff}
+.sw span{width:26px;height:26px;border-radius:50%}
+.sw label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 [dir=ltr]{text-align:left}
 @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.areas{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:44px minmax(0,1fr)}.it .b{grid-column:2}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -85,6 +108,7 @@ ol.steps li{margin-bottom:6px}
   <button type="button" role="tab" data-tab="add">بحث جديد</button>
   <button type="button" role="tab" data-tab="pubs">الأبحاث</button>
   <button type="button" role="tab" data-tab="news">الأخبار</button>
+  <button type="button" role="tab" data-tab="content">المحتوى</button>
   <button type="button" role="tab" data-tab="rev">التحكيم</button>
   <button type="button" role="tab" data-tab="cv">السيرة الذاتية</button>
   <button type="button" role="tab" data-tab="met">الأرقام</button>
@@ -137,6 +161,21 @@ ol.steps li{margin-bottom:6px}
     <div class="acts"><button type="button" class="btn pri" id="bNews">نشر الخبر</button><button type="button" class="btn" id="bNewsX" hidden>إلغاء التعديل</button></div>
   </div>
   <div class="card"><h2>الأخبار المنشورة</h2><p class="sub">تظهر أحدث ثلاثة أخبار في الموقع، والباقي خلف زر «عرض كل الأخبار».</p><div class="list" id="newsList"></div></div>
+</section>
+
+<section id="content" hidden>
+  <div class="card">
+    <h2>محتوى الموقع</h2>
+    <p class="sub">من هنا تضيف أو تعدّل أو تحذف أو ترتّب أي عنصر في موقعك: بطاقات المجالات وأيقوناتها، وأزرار الملفات العلمية، والوسوم، والنبذة، والخبرات، والتعليم، والروابط. كل حفظ يظهر في الموقع خلال دقيقة إلى ثلاث دقائق.</p>
+    <div class="jump" id="cJump"></div>
+  </div>
+  <div id="cCols"></div>
+  <div class="card" id="col_contact"><h2>بيانات التواصل</h2>
+    <p class="sub">تظهر في قسم «تواصل». رقم واتساب يُظهر زر واتساب العائم في زاوية الموقع؛ اتركه فارغاً لإخفاء الزر.</p>
+    <div class="f"><label for="cEmail">البريد الإلكتروني</label><input id="cEmail" type="email" dir="ltr"></div>
+    <div class="f"><label for="cPhone">رقم الجوال كما يظهر للزوار</label><input id="cPhone" type="tel" dir="ltr" placeholder="+966 5x xxx xxxx"></div>
+    <div class="f"><label for="cWa">رقم واتساب: أرقام فقط مع رمز الدولة، بدون + وبدون أصفار في البداية</label><input id="cWa" type="tel" dir="ltr" inputmode="numeric" placeholder="9665xxxxxxxx"></div>
+    <div class="acts"><button type="button" class="btn pri" id="bEmail">حفظ بيانات التواصل</button></div></div>
 </section>
 
 <section id="rev" hidden>
@@ -202,10 +241,10 @@ ol.steps li{margin-bottom:6px}
 const OWNER="ammar-alsinai",REPO="ammar-alsinai.github.io",BR="main",API=`https://api.github.com/repos/${OWNER}/${REPO}`,KEY="aa-gh-token";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const RX={mas:/multi-?agent|consensus|containment|platoon|\bformation|\bUAV|smart grid|microgrid|sliding mode|\bILC\b/i,frac:/fraction|Caputo|Hilfer|Riemann/i,sec:/attack|\bDoS\b|resilien|fault|Byzantine|secure|cyber|event-trigger|event-based|hostile/i,graph:/graph|\bind(?:ex|ices)\b|polynomial|domination|Zagreb|dendrimer|topological|structur|descriptor/i,de:/differential equation|functional equation|evolution (?:equation|inclusion)|integroevolution|Ulam|Hyers|existence|controllability|impulsive|mild solution/i,model:/epidemic|modell?ing|dengue|hepatitis|\bgene\b|nanofluid|nano-material|\bflow\b|decision-making/i};
-const AN={graph:"نظرية المخططات والمخططات الكيميائية",mas:"الأنظمة متعددة الوكلاء والتحكم",frac:"التفاضل والتكامل الكسري",sec:"التحكم المرن والآمن",de:"المعادلات التفاضلية والدالية",model:"النمذجة الرياضية"};
-const auto=t=>Object.keys(RX).filter(k=>RX[k].test(t||""));
-const areasOf=p=>p[5]?String(p[5]).split(/\s+/).filter(k=>AN[k]):auto(p[1]);
+const areaRe=a=>{try{return new RegExp(a.kw||"(?!)","i")}catch(e){return /(?!)/}};
+const AN=()=>Object.fromEntries(((D&&D.areas)||[]).map(a=>[a.k,(a.ar&&a.ar.t)||(a.en&&a.en.t)||a.k]));
+const auto=t=>((D&&D.areas)||[]).filter(a=>areaRe(a).test(t||"")).map(a=>a.k);
+const areasOf=p=>p[5]?String(p[5]).split(/\s+/).filter(k=>AN()[k]):auto(p[1]);
 let TOKEN="";try{TOKEN=localStorage.getItem(KEY)||""}catch(e){}
 let D=null,EDIT=null,touched=false;
 
@@ -248,7 +287,7 @@ function show(id){document.querySelectorAll("main section").forEach(s=>s.hidden=
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
 
 /* add / edit paper */
-$("fAreas").innerHTML=Object.keys(AN).map(k=>`<label class="chk"><input type="checkbox" value="${k}"> ${AN[k]}</label>`).join("");
+function renderAreaBoxes(){const A=AN(),cur=boxes().filter(b=>b.checked).map(b=>b.value);$("fAreas").innerHTML=Object.keys(A).map(k=>`<label class="chk"><input type="checkbox" value="${k}"${cur.includes(k)?" checked":""}> ${esc(A[k])}</label>`).join("")}
 const boxes=()=>[...$("fAreas").querySelectorAll("input")];
 function syncAreas(){if(touched)return;const a=auto($("fTitle").value);boxes().forEach(b=>b.checked=a.includes(b.value))}
 $("fTitle").addEventListener("input",syncAreas);
@@ -336,12 +375,82 @@ $("newsList").addEventListener("click",async e=>{
  const n=D.news[+b.dataset.nd];
  await commit("Remove news",data=>{const i=(data.news||[]).findIndex(q=>nKey(q)===nKey(n));if(i<0)return false;data.news.splice(i,1)})});
 
+const AICON={network:'<circle cx="8" cy="30" r="5"/><circle cx="48" cy="30" r="5"/><circle cx="28" cy="8" r="5"/><circle cx="28" cy="24" r="3.5"/><path d="M8 30L28 8L48 30Z" fill="none"/>',curves:'<path d="M4 34C14 34 16 8 28 8S42 30 52 20" fill="none"/><path d="M4 34C16 30 22 18 28 16S44 24 52 26" fill="none"/>',shield:'<path d="M28 4L48 11V22C48 31 38 36 28 38C18 36 8 31 8 22V11Z" fill="none"/><path d="M19 21l6 6 12-12" fill="none"/>',hexagon:'<path d="M14 8h28l10 14-10 14H14L4 22Z" fill="none"/><circle cx="14" cy="8" r="3.5"/><circle cx="42" cy="8" r="3.5"/><circle cx="52" cy="22" r="3.5"/><circle cx="42" cy="36" r="3.5"/><circle cx="14" cy="36" r="3.5"/><circle cx="4" cy="22" r="3.5"/>',wave:'<path d="M2 20q6-14 12 0t12 0 12 0 12 0" fill="none"/><path d="M2 32h52" fill="none"/>',peak:'<path d="M4 36C14 36 18 6 28 6S42 36 52 36" fill="none"/><path d="M4 8C18 8 22 30 52 34" fill="none"/>',atom:'<ellipse cx="28" cy="20" rx="20" ry="7" fill="none"/><ellipse cx="28" cy="20" rx="20" ry="7" fill="none" transform="rotate(60 28 20)"/><ellipse cx="28" cy="20" rx="20" ry="7" fill="none" transform="rotate(-60 28 20)"/><circle cx="28" cy="20" r="3.5"/>',sigma:'<path d="M40 6H15l13 14-13 14h25" fill="none"/>',chart:'<path d="M6 36V5M6 36h46" fill="none"/><path d="M12 28l10-10 8 6 14-14" fill="none"/><circle cx="44" cy="10" r="3"/>',grid:'<path d="M8 6h40v28H8zM8 20h40M22 6v28M35 6v28" fill="none"/>',globe:'<circle cx="28" cy="20" r="16" fill="none"/><path d="M12 20h32M28 4c8 8 8 24 0 32M28 4c-8 8-8 24 0 32" fill="none"/>',flask:'<path d="M22 4h12M24 4v12L12 33c-1 2 0 3 2 3h28c2 0 3-1 2-3L32 16V4" fill="none"/><path d="M17 26h22" fill="none"/>',book:'<path d="M6 7h15a7 7 0 0 1 7 7v22a5 5 0 0 0-5-5H6zM50 7H35a7 7 0 0 0-7 7v22a5 5 0 0 1 5-5h17z" fill="none"/>',chip:'<rect x="16" y="8" width="24" height="24" rx="3" fill="none"/><rect x="23" y="15" width="10" height="10"/><path d="M22 2v6M34 2v6M22 32v6M34 32v6M10 14h6M10 26h6M40 14h6M40 26h6" fill="none"/>',infinity:'<path d="M28 20c-6-8-10-10-14-10a10 10 0 0 0 0 20c4 0 8-2 14-10s10-10 14-10a10 10 0 0 1 0 20c-4 0-8-2-14-10z" fill="none"/>',star:'<path d="M28 3l6 12 13 2-9.5 9 2.3 13L28 33l-11.8 6 2.3-13L9 17l13-2z" fill="none"/>'};
+const LICON={network:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/>',bars:'<path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/>',book:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'};
+/* content editor */
+const CH={teal:"#0e8a94",indigo:"#3d4fc2",red:"#e0202b",green:"#2f8f5b",amber:"#e0a020",magenta:"#b8326e",blue:"#2563eb",purple:"#7c3aed",slate:"#475569"};
+const CN={teal:"فيروزي",indigo:"نيلي",red:"أحمر",green:"أخضر",amber:"ذهبي",magenta:"عنابي",blue:"أزرق",purple:"بنفسجي",slate:"رمادي"};
+const P=(o,k)=>(o&&o[k])||"";
+const TLF=c=>[["date.en","الفترة، مثل: 2024 – 2026","l","g"],["date.ar","الفترة بالعربية (اختياري)","t"],["t.ar","المسمى بالعربية","t","h"],["t.en","المسمى بالإنجليزية","l","h"],["s.ar","التفاصيل بالعربية","t"],["s.en","التفاصيل بالإنجليزية","l"]].concat(c?[["color","لون الخط","c"]]:[]);
+const COLS=[
+ {c:"areas",t:"بطاقات مجالات البحث",h:"البطاقات الملونة في قسم «مجالات البحث». عند الضغط على بطاقة تظهر الأبحاث التي في عناوينها إحدى الكلمات المفتاحية.",
+  f:[["ar.t","العنوان بالعربية","t","g"],["en.t","العنوان بالإنجليزية","l","g"],["ar.d","الوصف بالعربية","ta"],["en.d","الوصف بالإنجليزية","tal"],["icon","الأيقونة","ia"],["color","اللون","c"],["kw","كلمات مفتاحية بالإنجليزية من عناوين الأبحاث، افصل بينها بعلامة |  مثال: graph|polynomial|Zagreb","kw"]],
+  s:x=>P(x.ar,"t")||P(x.en,"t"),ico:x=>["a",x.icon,x.color],nw:()=>({k:"a"+Date.now().toString(36),icon:"atom",color:"teal",en:{},ar:{}})},
+ {c:"links",t:"أزرار الملفات العلمية في أعلى الصفحة",h:"الأزرار التي بجانب زر «المنشورات»، مثل ResearchGate وScopus.",
+  f:[["label","اسم الزر","l",1],["url","الرابط","u",1],["icon","الأيقونة","il"]],s:x=>x.label,ico:x=>["l",x.icon],nw:()=>({icon:"link"})},
+ {c:"heroTags",t:"الوسوم تحت الاسم",h:"الكلمات الصغيرة تحت اسمك في أعلى الصفحة.",f:[["ar","بالعربية","t","g"],["en","بالإنجليزية","l","g"]],s:x=>x.ar||x.en},
+ {c:"bio",t:"فقرات النبذة",h:"فقرات قسم «نبذة عني». الفقرة الأولى تظهر بخط أكبر.",f:[["ar","الفقرة بالعربية","ta","g"],["en","الفقرة بالإنجليزية","tal","g"]],s:x=>(x.ar||x.en||"").slice(0,120)+"…"},
+ {c:"facts",t:"معلومات سريعة بجانب النبذة",h:"مثل الوظيفة والدكتوراه والمعرّفات العلمية.",f:[["k.ar","العنوان بالعربية","t","g"],["k.en","العنوان بالإنجليزية","l","g"],["v.ar","القيمة بالعربية","t","h"],["v.en","القيمة بالإنجليزية","l","h"],["url","رابط (اختياري)","u"]],s:x=>(P(x.k,"ar")||P(x.k,"en"))+": "+(P(x.v,"ar")||P(x.v,"en"))},
+ {c:"skills",t:"الأساليب والخبرات",h:"الوسوم الصغيرة تحت بطاقات مجالات البحث.",f:[["en","الاسم بالإنجليزية","l","g"],["ar","الاسم بالعربية (اختياري)","t","g"]],s:x=>x.en||x.ar},
+ {c:"editorial",t:"المهام التحريرية",h:"في قسم «العمل التحريري».",f:[["name","اسم المجلة","l",1],["role.ar","الدور بالعربية","t","g"],["role.en","الدور بالإنجليزية","l","g"]],s:x=>x.name},
+ {c:"experience",t:"الخبرات والجوائز",h:"الخط الزمني في قسم «الخبرات».",f:TLF(1),s:x=>P(x.date,"en")+" · "+(P(x.t,"ar")||P(x.t,"en")),ico:x=>["d",0,x.color||"indigo"]},
+ {c:"education",t:"التعليم",h:"الخط الزمني في قسم «التعليم».",f:TLF(0),s:x=>P(x.date,"en")+" · "+(P(x.t,"ar")||P(x.t,"en"))},
+ {c:"profiles",t:"الملفات العلمية في آخر الصفحة",h:"روابط قسم «الملفات العلمية» في أسفل الموقع.",f:[["name","الاسم","l",1],["url","الرابط","u",1],["note","نص صغير بجانب الاسم (اختياري)، مثل رقم المعرّف","l"]],s:x=>x.name}];
+const gp=(o,p)=>p.split(".").reduce((x,k)=>x==null?x:x[k],o);
+function sp(o,p,v){const ks=p.split(".");let x=o;for(const k of ks.slice(0,-1)){if(!x[k]||typeof x[k]!=="object")x[k]={};x=x[k]}const l=ks[ks.length-1];if(v===""||v==null)delete x[l];else x[l]=v}
+const aSvg=k=>`<svg viewBox="0 0 56 40" style="stroke:#fff;stroke-width:2.4;fill:#fff;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true">${AICON[k]||AICON.network}</svg>`;
+const lSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LICON[k]||LICON.link}</svg>`;
+function icoHtml(C,x){if(!C.ico)return "";const [t,k,c]=C.ico(x);return t==="a"?`<span class="ico" style="--c:${CH[c]||CH.teal}">${aSvg(k)}</span>`:t==="l"?`<span class="ico l">${lSvg(k)}</span>`:`<span class="ico d" style="--c:${CH[c]||CH.indigo}"></span>`}
+let CED=null;
+const fid=(c,p)=>`cf_${c}_${p.replace(/\./g,"_")}`;
+function cform(C,x,i){
+ return `<div class="cf"><h3 style="margin:0 0 12px;font-size:17px">${i<0?"إضافة جديد":"تعديل"}</h3>${C.f.map(([p,lab,ty,req])=>{const v=gp(x,p)??"",I=fid(C.c,p);
+  if(ty==="ia"||ty==="il"){const lib=ty==="ia"?AICON:LICON,cur=v||Object.keys(lib)[0];return `<div class="f"><label>${lab}</label><div class="icons${ty==="il"?" l":""}" role="radiogroup" aria-label="${lab}">${Object.keys(lib).map(k=>`<label title="${k}"><input type="radio" name="${I}" value="${k}"${k===cur?" checked":""}><span${ty==="ia"?` style="background:${CH[x.color]||CH.teal}"`:""}>${ty==="ia"?aSvg(k):lSvg(k)}</span></label>`).join("")}</div></div>`}
+  if(ty==="c"){const cur=v||"teal";return `<div class="f"><label>${lab}</label><div class="sw" role="radiogroup" aria-label="${lab}">${Object.keys(CH).map(k=>`<label><input type="radio" name="${I}" value="${k}"${k===cur?" checked":""}><span style="background:${CH[k]}"></span>${CN[k]}</label>`).join("")}</div></div>`}
+  const dir=/^(l|tal|u|kw)$/.test(ty)?"ltr":"auto";
+  return `<div class="f"><label for="${I}">${lab}${req===1?" *":""}</label>${/^(ta|tal|kw)$/.test(ty)?`<textarea id="${I}" dir="${dir}">${esc(v)}</textarea>`:`<input id="${I}" dir="${dir}" value="${esc(v)}"${ty==="u"?' type="url" placeholder="https://"':""}>`}</div>`}).join("")}
+ <div class="acts"><button type="button" class="btn pri" data-sv="${C.c}:${i}">حفظ</button><button type="button" class="btn" data-cx="1">إلغاء</button></div></div>`}
+function crow(C,x,i,n){return `<div class="ci">${icoHtml(C,x)}<span class="tx" dir="auto">${esc(C.s(x)||"—")}</span><span class="ib"><button type="button" class="btn sm" data-mv="${C.c}:${i}:-1"${i===0?" disabled":""} aria-label="تحريك للأعلى">↑</button><button type="button" class="btn sm" data-mv="${C.c}:${i}:1"${i===n-1?" disabled":""} aria-label="تحريك للأسفل">↓</button><button type="button" class="btn sm" data-ed="${C.c}:${i}">تعديل</button><button type="button" class="btn sm red" data-rm="${C.c}:${i}">حذف</button></span></div>${CED&&CED.c===C.c&&CED.i===i?cform(C,x,i):""}`}
+function renderContent(){
+ $("cJump").innerHTML=COLS.map(C=>`<a href="#" data-j="${C.c}">${C.t}</a>`).join("")+`<a href="#" data-j="contact">بيانات التواصل</a>`;
+ $("cCols").innerHTML=COLS.map(C=>{const L=D[C.c]||[];return `<div class="card" id="col_${C.c}"><h2>${C.t}</h2><p class="sub">${C.h} <b>(${L.length})</b></p><div>${L.map((x,i)=>crow(C,x,i,L.length)).join("")}</div>${CED&&CED.c===C.c&&CED.i===-1?cform(C,C.nw?C.nw():{},-1):""}<div class="acts" style="margin-top:12px"><button type="button" class="btn sm" data-add="${C.c}">+ إضافة</button></div></div>`}).join("");
+ const ct=D.contact||{};$("cEmail").value=ct.email||"";$("cPhone").value=ct.phone||"";$("cWa").value=ct.whatsapp||""}
+const focusForm=()=>setTimeout(()=>{const f=document.querySelector(".cf");if(f){f.scrollIntoView({block:"center"});const i=f.querySelector("input:not([type=radio]),textarea");if(i)i.focus()}},0);
+$("cJump").addEventListener("click",e=>{const l=e.target.closest("a");if(!l)return;e.preventDefault();$("col_"+l.dataset.j).scrollIntoView({behavior:"smooth"})});
+$("cCols").addEventListener("change",e=>{const n=e.target.name||"";if(n.startsWith("cf_areas_color")){e.target.closest(".cf").querySelectorAll(".icons:not(.l) span").forEach(s=>s.style.background=CH[e.target.value])}});
+$("cCols").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.add){CED={c:d.add,i:-1};renderContent();focusForm();return}
+ if(d.cx){CED=null;renderContent();return}
+ if(d.ed){const [c,i]=d.ed.split(":");CED={c,i:+i};renderContent();focusForm();return}
+ if(d.mv){const [c,i,s]=d.mv.split(":"),a=+i,z=a+(+s),key=JSON.stringify(D[c][a]);await commit("Reorder "+c,data=>{const L=data[c]||[];const k=L.findIndex(x=>JSON.stringify(x)===key),j=k+(+s);if(k<0||j<0||j>=L.length)return false;[L[k],L[j]]=[L[j],L[k]]});return}
+ if(d.rm){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="تأكيد الحذف؟";setTimeout(()=>{b.classList.remove("sure");b.textContent="حذف"},4000);return}
+  const [c,i]=d.rm.split(":"),key=JSON.stringify(D[c][+i]);CED=null;
+  await commit("Remove from "+c,data=>{const L=data[c]||[];const k=L.findIndex(x=>JSON.stringify(x)===key);if(k<0){toast("لم أجد العنصر. حدّث الصفحة.","err");return false}L.splice(k,1)});return}
+ if(d.sv){
+  const [c,i]=d.sv.split(":"),C=COLS.find(x=>x.c===c),fm=b.closest(".cf"),orig=+i>=0?D[c][+i]:null,x=JSON.parse(JSON.stringify(orig||(C.nw?C.nw():{}))),grp={};
+  for(const [p,lab,ty,req] of C.f){
+   let v;if(/^(ia|il|c)$/.test(ty)){const r=fm.querySelector(`input[name="${fid(c,p)}"]:checked`);v=r?r.value:""}else v=$(fid(c,p)).value.trim();
+   if(req===1&&!v){toast(`اكتب «${lab}».`,"err");return}
+   if(req&&req!==1){grp[req]=grp[req]||{l:[],ok:false};grp[req].l.push(lab);if(v)grp[req].ok=true}
+   if(ty==="u"&&v&&!/^(https?:\/\/|mailto:)/i.test(v)){toast("الرابط يجب أن يبدأ بـ https://","err");return}
+   if(ty==="kw"&&v){try{new RegExp(v,"i")}catch(er){toast("في الكلمات المفتاحية رمز غير صحيح. استخدم الكلمات وعلامة | فقط.","err");return}}
+   sp(x,p,v)}
+  for(const g of Object.values(grp))if(!g.ok){toast("اكتب «"+g.l.join("» أو «")+"».","err");return}
+  const key=orig?JSON.stringify(orig):null;
+  const ok=await commit((orig?"Edit ":"Add to ")+c,data=>{const L=data[c]=data[c]||[];if(orig){const k=L.findIndex(y=>JSON.stringify(y)===key);if(k<0){toast("تغيّر هذا العنصر في GitHub. حدّث الصفحة.","err");return false}L[k]=x}else L.push(x)});
+  if(ok){CED=null;renderContent()}}});
+$("bEmail").addEventListener("click",()=>{const v=$("cEmail").value.trim(),ph=$("cPhone").value.trim(),wa=$("cWa").value.replace(/\D/g,"").replace(/^00/,"");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast("اكتب بريداً إلكترونياً صحيحاً.","err");return}
+ if(wa&&(wa.length<8||wa.startsWith("0"))){toast("رقم واتساب يجب أن يبدأ برمز الدولة، مثل 9665…","err");return}
+ commit("Update contact",data=>{const c=data.contact=data.contact||{};c.email=v;if(ph)c.phone=ph;else delete c.phone;if(wa)c.whatsapp=wa;else delete c.whatsapp})});
+
 /* list */
 function renderList(){
  const q=$("pq").value.trim().toLowerCase();
  const L=D.pubs.map((p,i)=>[p,i]).filter(([p])=>!q||(p[1]+" "+p[2]).toLowerCase().includes(q));
  $("pubCount").textContent=`${D.pubs.length} بحثاً في الموقع${q?` · ${L.length} مطابقة للبحث`:""}`;
- $("pubList").innerHTML=L.map(([p,i])=>`<div class="it"><span class="y">${esc(p[0])}</span><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2]||"")}</div><div>${p[4]?'<span class="tag pre">مسودة</span>':""}${areasOf(p).map(k=>`<span class="tag">${AN[k]}</span>`).join("")}${p[3]?`<span class="tag" dir="ltr">DOI</span>`:""}</div></div><div class="b"><button type="button" class="btn sm" data-e="${i}">تعديل</button><button type="button" class="btn sm red" data-d="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد نتائج.</p>'}
+ $("pubList").innerHTML=L.map(([p,i])=>`<div class="it"><span class="y">${esc(p[0])}</span><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2]||"")}</div><div>${p[4]?'<span class="tag pre">مسودة</span>':""}${areasOf(p).map(k=>`<span class="tag">${esc(AN()[k])}</span>`).join("")}${p[3]?`<span class="tag" dir="ltr">DOI</span>`:""}</div></div><div class="b"><button type="button" class="btn sm" data-e="${i}">تعديل</button><button type="button" class="btn sm red" data-d="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد نتائج.</p>'}
 $("pq").addEventListener("input",renderList);
 $("pubList").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -414,13 +523,13 @@ $("bTokDel").addEventListener("click",()=>{TOKEN="";try{localStorage.removeItem(
 
 function renderAll(){
  $("jList").innerHTML=[...new Set(D.pubs.map(p=>p[2]).filter(Boolean))].sort().map(j=>`<option value="${esc(j)}">`).join("");
- renderList();renderRev();renderMet();renderNewsList()}
+ renderAreaBoxes();if(!touched)syncAreas();renderList();renderRev();renderMet();renderNewsList();renderContent()}
 
 (async()=>{
  resetForm();resetNews();setConn(false);
  try{let r;try{r=await load()}catch(e){if(e.status===401&&TOKEN){r=await load(true)}else throw e}
   D=r.data;$("loading").hidden=true;renderAll();
-  const h=location.hash.slice(1);show(["add","pubs","news","rev","cv","met","setup"].includes(h)?h:(TOKEN?"add":"setup"))}
+  const h=location.hash.slice(1);show(["add","pubs","news","content","rev","cv","met","setup"].includes(h)?h:(TOKEN?"add":"setup"))}
  catch(e){$("loading").textContent="تعذّر تحميل بيانات الموقع من GitHub. حدّث الصفحة بعد قليل. ("+e.message+")"}
 })();
 }
