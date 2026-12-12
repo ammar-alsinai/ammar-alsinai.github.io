@@ -159,7 +159,6 @@ window.SITE={
 ],
 "news":[
 {"d":"2026","type":"paper","t":{"en":"Deterministic and stochastic containment control for fractional-order multi-agent systems with mixed time delays and Markovian switching topologies"},"x":{"en":"Published in Research in Mathematics.","ar":"نُشر في مجلة Research in Mathematics."},"url":"https://doi.org/10.1080/27684830.2026.2704390"},
-{"d":"2026","type":"paper","t":{"en":"Theory and chemical applications of the ψk-index of graphs"},"x":{"en":"Preprint on ChemRxiv.","ar":"مسودة منشورة على ChemRxiv."},"url":"https://doi.org/10.26434/chemrxiv.15012289/v1"},
 {"d":"2026","type":"paper","t":{"en":"Fuzzy distributed observer-based containment control for nonlinear fractional-order multi-agent systems with mixed time-varying delays and cyber attack resilience"},"x":{"en":"Published in Cybernetics and Systems.","ar":"نُشر في مجلة Cybernetics and Systems."},"url":"https://doi.org/10.1080/01969722.2025.2548525"}
 ]
 };
