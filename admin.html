@@ -84,6 +84,7 @@ ol.steps li{margin-bottom:6px}
 <nav><div class="w" role="tablist">
   <button type="button" role="tab" data-tab="add">بحث جديد</button>
   <button type="button" role="tab" data-tab="pubs">الأبحاث</button>
+  <button type="button" role="tab" data-tab="news">الأخبار</button>
   <button type="button" role="tab" data-tab="rev">التحكيم</button>
   <button type="button" role="tab" data-tab="cv">السيرة الذاتية</button>
   <button type="button" role="tab" data-tab="met">الأرقام</button>
@@ -104,6 +105,7 @@ ol.steps li{margin-bottom:6px}
     <div class="f"><label for="fYear">السنة</label><input id="fYear" type="number" inputmode="numeric" dir="ltr"></div>
   </div>
   <label class="chk"><input type="checkbox" id="fPre"> مسودة (Preprint) لم تُنشر في مجلة بعد</label>
+  <label class="chk" id="nwWrap"><input type="checkbox" id="fNews" checked> انشر خبراً عن هذا البحث في قسم «آخر الأخبار»</label>
   <label class="chk" id="scWrap"><input type="checkbox" id="fScopus"> البحث مفهرس في سكوبس: أضف 1 إلى عدد أبحاث سكوبس وإلى عدد سنة النشر في الرسم البياني</label>
   <div class="f" style="margin-top:14px"><label>يظهر في بطاقات المجالات</label>
     <div class="areas" id="fAreas"></div>
@@ -117,6 +119,24 @@ ol.steps li{margin-bottom:6px}
   <div class="f"><input id="pq" type="search" placeholder="ابحث في العناوين والمجلات" aria-label="ابحث في الأبحاث"></div>
   <div class="list" id="pubList"></div>
 </div></section>
+
+<section id="news" hidden>
+  <div class="card">
+    <h2 id="nH">خبر جديد</h2>
+    <p class="sub">مثل قبول بحث، أو مشاركة في مؤتمر، أو محاضرة، أو جائزة. اكتب بالعربية، ويمكنك إضافة نسخة إنجليزية لزوار الموقع بالإنجليزية. إذا تركت الإنجليزية فارغة يظهر النص العربي في النسختين.</p>
+    <div class="row">
+      <div class="f"><label for="nType">نوع الخبر</label><select id="nType"></select></div>
+      <div class="f"><label for="nDate">التاريخ</label><input id="nDate" type="date" dir="ltr"></div>
+    </div>
+    <div class="f"><label for="nTar">العنوان بالعربية</label><input id="nTar"></div>
+    <div class="f"><label for="nXar">التفاصيل بالعربية (اختياري)</label><textarea id="nXar"></textarea></div>
+    <div class="f"><label for="nTen">العنوان بالإنجليزية (اختياري)</label><input id="nTen" dir="ltr"></div>
+    <div class="f"><label for="nXen">التفاصيل بالإنجليزية (اختياري)</label><textarea id="nXen" dir="ltr"></textarea></div>
+    <div class="f"><label for="nUrl">رابط (اختياري)، مثل رابط البحث أو صفحة المؤتمر</label><input id="nUrl" dir="ltr" placeholder="https://"></div>
+    <div class="acts"><button type="button" class="btn pri" id="bNews">نشر الخبر</button><button type="button" class="btn" id="bNewsX" hidden>إلغاء التعديل</button></div>
+  </div>
+  <div class="card"><h2>الأخبار المنشورة</h2><p class="sub">تظهر أحدث ثلاثة أخبار في الموقع، والباقي خلف زر «عرض كل الأخبار».</p><div class="list" id="newsList"></div></div>
+</section>
 
 <section id="rev" hidden>
   <div class="card">
@@ -232,7 +252,7 @@ const boxes=()=>[...$("fAreas").querySelectorAll("input")];
 function syncAreas(){if(touched)return;const a=auto($("fTitle").value);boxes().forEach(b=>b.checked=a.includes(b.value))}
 $("fTitle").addEventListener("input",syncAreas);
 $("fAreas").addEventListener("change",()=>touched=true);
-function resetForm(){EDIT=null;touched=false;["fDoi","fTitle","fJournal"].forEach(i=>$(i).value="");$("fYear").value=new Date().getFullYear();$("fPre").checked=false;$("fScopus").checked=false;syncAreas();$("addH").textContent="إضافة بحث جديد";$("bSave").textContent="حفظ البحث";$("bCancel").hidden=true;$("scWrap").hidden=false}
+function resetForm(){EDIT=null;touched=false;["fDoi","fTitle","fJournal"].forEach(i=>$(i).value="");$("fYear").value=new Date().getFullYear();$("fPre").checked=false;$("fScopus").checked=false;syncAreas();$("addH").textContent="إضافة بحث جديد";$("bSave").textContent="حفظ البحث";$("bCancel").hidden=true;$("scWrap").hidden=false;$("nwWrap").hidden=false;$("fNews").checked=true}
 const cleanDoi=d=>d.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,"").replace(/^doi:\s*/i,"");
 const txt=s=>{const t=document.createElement("textarea");t.innerHTML=String(s||"").replace(/<[^>]+>/g,"");return t.value.replace(/\s+/g," ").trim()};
 $("bDoi").addEventListener("click",async()=>{
@@ -260,16 +280,42 @@ $("bSave").addEventListener("click",async()=>{
  const same=sel.length===au.length&&sel.every(k=>au.includes(k));
  const ov=same?"":(sel.join(" ")||"-");
  const p=[y,t,j,doi];if(pre||ov)p.push(pre?1:0);if(ov)p.push(ov);
- const wasEdit=EDIT,sc=!EDIT&&$("fScopus").checked;
+ const wasEdit=EDIT,sc=!EDIT&&$("fScopus").checked,nw=!EDIT&&$("fNews").checked;
  const ok=await commit(EDIT?"Edit publication":"Add publication: "+t.slice(0,60),data=>{
   const key=q=>(q[3]||"").toLowerCase()||q[1].toLowerCase();
   if(wasEdit){const i=data.pubs.findIndex(q=>q[0]===wasEdit[0]&&q[1]===wasEdit[1]);if(i<0){toast("لم أجد البحث الأصلي. ربما حُذف.","err");return false}data.pubs[i]=p}
   else{if(data.pubs.some(q=>(doi&&(q[3]||"").toLowerCase()===doi.toLowerCase())||q[1].toLowerCase()===t.toLowerCase())){toast("هذا البحث موجود في الموقع مسبقاً.","err");return false}
    data.pubs.unshift(p);
-   if(sc){data.scopusYears[y]=(+data.scopusYears[y]||0)+1;data.metrics.scopus.docs=(+data.metrics.scopus.docs||0)+1}}
+   if(sc){data.scopusYears[y]=(+data.scopusYears[y]||0)+1;data.metrics.scopus.docs=(+data.metrics.scopus.docs||0)+1}
+   if(nw){const n={d:today(),type:pre?"other":"paper",t:{en:t}};if(j)n.x=pre?{en:`Preprint on ${j}.`,ar:`مسودة منشورة على ${j}.`}:{en:`Published in ${j}.`,ar:`نُشر في مجلة ${j}.`};if(doi)n.url="https://doi.org/"+doi;data.news=data.news||[];data.news.unshift(n);data.news.sort((a,b)=>String(b.d).localeCompare(String(a.d)))}}
   data.pubs.sort((a,b)=>b[0]-a[0])});
  if(ok){resetForm();if(wasEdit)show("pubs")}});
-function startEdit(i){const p=D.pubs[i];EDIT=p;show("add");$("fYear").value=p[0];$("fTitle").value=p[1];$("fJournal").value=p[2]||"";$("fDoi").value=p[3]||"";$("fPre").checked=!!p[4];touched=!!p[5];const a=areasOf(p);boxes().forEach(b=>b.checked=a.includes(b.value));$("addH").textContent="تعديل بحث";$("bSave").textContent="حفظ التعديل";$("bCancel").hidden=false;$("scWrap").hidden=true}
+function startEdit(i){const p=D.pubs[i];EDIT=p;show("add");$("fYear").value=p[0];$("fTitle").value=p[1];$("fJournal").value=p[2]||"";$("fDoi").value=p[3]||"";$("fPre").checked=!!p[4];touched=!!p[5];const a=areasOf(p);boxes().forEach(b=>b.checked=a.includes(b.value));$("addH").textContent="تعديل بحث";$("bSave").textContent="حفظ التعديل";$("bCancel").hidden=false;$("scWrap").hidden=true;$("nwWrap").hidden=true}
+
+/* news */
+const NT={accepted:"قبول بحث",paper:"بحث جديد",conf:"مؤتمر",talk:"محاضرة",award:"جائزة",other:"خبر"};
+$("nType").innerHTML=Object.keys(NT).map(k=>`<option value="${k}">${NT[k]}</option>`).join("");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nKey=n=>JSON.stringify([n.d,n.t]);
+let NEDIT=null;
+function resetNews(){NEDIT=null;["nTar","nXar","nTen","nXen","nUrl"].forEach(i=>$(i).value="");$("nType").value="accepted";$("nDate").value=today();$("nH").textContent="خبر جديد";$("bNews").textContent="نشر الخبر";$("bNewsX").hidden=true}
+function renderNewsList(){const N=D.news||[];$("newsList").innerHTML=N.map((n,i)=>`<div class="it"><span class="y" dir="ltr" style="font-size:13px">${esc(n.d||"")}</span><div><div class="t" dir="auto">${esc((n.t||{}).ar||(n.t||{}).en||"")}</div><div><span class="tag">${NT[n.type]||"خبر"}</span>${n.url?'<span class="tag" dir="ltr">link</span>':""}</div></div><div class="b"><button type="button" class="btn sm" data-ne="${i}">تعديل</button><button type="button" class="btn sm red" data-nd="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد أخبار بعد. القسم مخفي في الموقع حتى تنشر أول خبر.</p>'}
+$("bNews").addEventListener("click",async()=>{
+ const g=i=>$(i).value.trim(),was=NEDIT;
+ const n={d:g("nDate")||(was?was.d:today()),type:$("nType").value,t:{},x:{}};
+ if(g("nTar"))n.t.ar=g("nTar");if(g("nTen"))n.t.en=g("nTen");if(g("nXar"))n.x.ar=g("nXar");if(g("nXen"))n.x.en=g("nXen");
+ const u=g("nUrl");if(u){if(!/^https?:\/\//i.test(u)){toast("الرابط يجب أن يبدأ بـ https://","err");return}n.url=u}
+ if(!n.t.ar&&!n.t.en){toast("اكتب عنوان الخبر.","err");return}
+ if(!Object.keys(n.x).length)delete n.x;
+ const ok=await commit(was?"Edit news":"Add news: "+(n.t.en||n.t.ar).slice(0,60),data=>{data.news=data.news||[];if(was){const i=data.news.findIndex(q=>nKey(q)===nKey(was));if(i<0){toast("لم أجد الخبر الأصلي. ربما حُذف.","err");return false}data.news[i]=n}else data.news.unshift(n);data.news.sort((a,b)=>String(b.d).localeCompare(String(a.d)))});
+ if(ok)resetNews()});
+$("bNewsX").addEventListener("click",resetNews);
+$("newsList").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ne){const n=D.news[+b.dataset.ne];NEDIT=n;$("nType").value=NT[n.type]?n.type:"other";$("nDate").value=/^\d{4}-\d{2}-\d{2}$/.test(n.d||"")?n.d:"";$("nTar").value=(n.t||{}).ar||"";$("nTen").value=(n.t||{}).en||"";$("nXar").value=(n.x||{}).ar||"";$("nXen").value=(n.x||{}).en||"";$("nUrl").value=n.url||"";$("nH").textContent="تعديل خبر";$("bNews").textContent="حفظ التعديل";$("bNewsX").hidden=false;window.scrollTo(0,0);return}
+ if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="تأكيد الحذف؟";setTimeout(()=>{b.classList.remove("sure");b.textContent="حذف"},4000);return}
+ const n=D.news[+b.dataset.nd];
+ await commit("Remove news",data=>{const i=(data.news||[]).findIndex(q=>nKey(q)===nKey(n));if(i<0)return false;data.news.splice(i,1)})});
 
 /* list */
 function renderList(){
@@ -349,13 +395,13 @@ $("bTokDel").addEventListener("click",()=>{TOKEN="";try{localStorage.removeItem(
 
 function renderAll(){
  $("jList").innerHTML=[...new Set(D.pubs.map(p=>p[2]).filter(Boolean))].sort().map(j=>`<option value="${esc(j)}">`).join("");
- renderList();renderRev();renderMet()}
+ renderList();renderRev();renderMet();renderNewsList()}
 
 (async()=>{
- resetForm();setConn(false);
+ resetForm();resetNews();setConn(false);
  try{let r;try{r=await load()}catch(e){if(e.status===401&&TOKEN){r=await load(true)}else throw e}
   D=r.data;$("loading").hidden=true;renderAll();
-  const h=location.hash.slice(1);show(["add","pubs","rev","cv","met","setup"].includes(h)?h:(TOKEN?"add":"setup"))}
+  const h=location.hash.slice(1);show(["add","pubs","news","rev","cv","met","setup"].includes(h)?h:(TOKEN?"add":"setup"))}
  catch(e){$("loading").textContent="تعذّر تحميل بيانات الموقع من GitHub. حدّث الصفحة بعد قليل. ("+e.message+")"}
 })();
 }

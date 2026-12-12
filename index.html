@@ -210,6 +210,21 @@ footer p{color:#b5cad6;margin:0 0 18px}
 .prof a small{color:#8fb0ba;font-size:12.5px;white-space:nowrap}
 .prof a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
 .copy{grid-column:1/-1;font-size:13.5px;color:#7f9aab;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);margin:24px 0 0}
+/* news */
+.news{background:var(--tint2)}
+.nlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.np{--c:var(--teal);display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:18px;padding:22px}
+.np .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--mute)}
+.np .ty{font-weight:600;font-size:12.5px;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.np h3{font-size:19px;line-height:1.35}
+.np .tx{margin:0;color:var(--mute);font-size:15px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.np.open .tx{display:block}
+.np .more{all:unset;cursor:pointer;color:var(--link);font-weight:600;font-size:14px}
+.np .more:focus-visible{outline:3px solid #ffb4a6;outline-offset:2px}
+.np a.go{margin-top:auto;padding-top:4px;font-weight:600;font-size:14px;text-decoration:none}
+#newsmore{margin-top:26px;display:flex;justify-content:center}
+@media(max-width:980px){.nlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.nlist{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.facts,.hero .wrap,.about .wrap,.svc,footer .wrap,.pubtop{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.areas,.cols,.prof,.big{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(3,minmax(0,1fr))}.big div{padding:14px}.big span{font-size:13px}.yg{grid-template-columns:minmax(0,1fr);gap:0}.yg .y{position:static;padding:16px 0 4px}.pub{grid-template-columns:minmax(0,1fr)}.pub a.doi{justify-self:start}.row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em;font-size:13.5px}.links{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.tools{top:100px}.id{flex-direction:column;align-items:flex-start}}
@@ -221,7 +236,7 @@ footer p{color:#b5cad6;margin:0 0 18px}
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 18L13 4L22 18Z" fill="none" stroke="#ef5a43" stroke-width="2"/><circle cx="4" cy="18" r="3" fill="#ef5a43"/><circle cx="13" cy="4" r="3" fill="#ef5a43"/><circle cx="22" cy="18" r="3" fill="#ef5a43"/><circle cx="13" cy="13" r="2.6" fill="#7fe0e7"/></svg><span data-i="brand">Dr. Ammar Alsinai</span></a>
   <div class="links">
-    <a href="#about" data-i="nAbout">About</a><a href="#research" data-i="nResearch">Research</a><a href="#publications" data-i="nPubs">Publications</a><a href="#service" data-i="nService">Service</a><a href="#cv" data-i="nCv">Experience</a><a href="#contact" data-i="nContact">Contact</a>
+    <a href="#about" data-i="nAbout">About</a><a href="#news" data-i="nNews">News</a><a href="#research" data-i="nResearch">Research</a><a href="#publications" data-i="nPubs">Publications</a><a href="#service" data-i="nService">Service</a><a href="#cv" data-i="nCv">Experience</a><a href="#contact" data-i="nContact">Contact</a>
   </div>
   <a class="cvnav cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener"><span data-i="bCvN">CV</span> ↓</a>
   <button id="lang" type="button" aria-label="Switch language">العربية</button>
@@ -283,6 +298,12 @@ footer p{color:#b5cad6;margin:0 0 18px}
       <tr><td>ResearchGate</td><td data-m="rg.docs">100</td><td data-m="rg.cites">868</td><td data-m="rg.h">18</td></tr></tbody>
     </table></div>
   </aside>
+</div></section>
+
+<section class="band news" id="news"><div class="wrap">
+  <div class="head"><h2 data-i="hNews">Latest news</h2><p data-i="nIntro">Recently accepted papers, conferences and other research activity.</p></div>
+  <div class="nlist" id="nlist"></div>
+  <div id="newsmore"></div>
 </div></section>
 
 <section class="band research" id="research"><div class="wrap">
@@ -435,6 +456,18 @@ function openArea(k){const i=AREAS.findIndex(a=>a.k===k),L=inArea(k),d=$("ap");d
  if(!d.open)d.showModal();d.querySelector(".apl").scrollTop=0}
 $("areas").addEventListener("click",e=>{const b=e.target.closest(".open");if(b)openArea(b.dataset.k)});
 $("ap").addEventListener("click",e=>{const d=$("ap");if(e.target===d||e.target.closest("#apx"))d.close()});
+const NEWS=(D.news||[]).slice().sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+Object.assign(T.en,{nAll:"Show all news",nLess:"Show less",nMore:"Read more",nHide:"Show less",nGo:"Open link ↗",ty_paper:"New paper",ty_accepted:"Paper accepted",ty_conf:"Conference",ty_talk:"Talk",ty_award:"Award",ty_other:"News"});
+Object.assign(T.ar,{nNews:"الأخبار",hNews:"آخر الأخبار",nIntro:"أحدث الأبحاث المقبولة والمؤتمرات وأنشطة البحث الأخرى.",nAll:"عرض كل الأخبار",nLess:"عرض أقل",nMore:"اقرأ المزيد",nHide:"إخفاء",nGo:"فتح الرابط ↗",ty_paper:"بحث جديد",ty_accepted:"قبول بحث",ty_conf:"مؤتمر",ty_talk:"محاضرة",ty_award:"جائزة",ty_other:"خبر"});
+const NC={paper:"var(--teal)",accepted:"#2f8f5b",conf:"var(--ind)",talk:"var(--ver)",award:"var(--amb)",other:"#64748b"};
+let newsAll=false;
+const pick=o=>o?((lang==="ar"?(o.ar||o.en):(o.en||o.ar))||""):"";
+const fdate=d=>{const q=String(d||"").split("-").map(Number);if(!q[0])return "";if(q.length===1)return String(q[0]);return new Intl.DateTimeFormat(lang==="ar"?"ar-u-nu-latn":"en",q[2]?{day:"numeric",month:"long",year:"numeric"}:{month:"long",year:"numeric"}).format(new Date(q[0],q[1]-1,q[2]||1))};
+function renderNews(){const has=NEWS.length>0;$("news").hidden=!has;document.querySelector('.links a[href="#news"]').hidden=!has;if(!has)return;
+ $("nlist").innerHTML=(newsAll?NEWS:NEWS.slice(0,3)).map(n=>{const ty=NC[n.type]?n.type:"other",tx=pick(n.x),u=/^https?:\/\//i.test(n.url||"")?n.url:"";return `<article class="np" style="--c:${NC[ty]}"><div class="meta"><span class="ty">${t("ty_"+ty)}</span><time>${fdate(n.d)}</time></div><h3 dir="auto">${esc(pick(n.t))}</h3>${tx?`<p class="tx" dir="auto">${esc(tx)}</p>${tx.length>220||tx.split("\n").length>4?`<button type="button" class="more">${t("nMore")}</button>`:""}`:""}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${t("nGo")}</a>`:""}</article>`}).join("");
+ $("newsmore").innerHTML=NEWS.length>3?`<button type="button" class="btn pri" id="nbtn">${newsAll?t("nLess"):t("nAll")+" ("+NEWS.length+")"}</button>`:""}
+$("nlist").addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const a=b.closest(".np");a.classList.toggle("open");b.textContent=a.classList.contains("open")?t("nHide"):t("nMore")});
+$("newsmore").addEventListener("click",e=>{if(e.target.id==="nbtn"){newsAll=!newsAll;renderNews()}});
 function renderChips(){const opts=["all",...[...new Set(PUBS.map(p=>p[0]).filter(y=>y>2020))].sort((a,b)=>b-a),"≤2020"];$("chips").innerHTML=opts.map(o=>`<button type="button" class="chip" data-y="${o}" aria-pressed="${String(o)===String(yr)}">${o==="all"?t("all"):o}</button>`).join("")}
 function renderPubs(){const q=$("q").value.trim().toLowerCase();const f=PUBS.filter(p=>(yr==="all"||(yr==="≤2020"?p[0]<=2020:String(p[0])===yr))&&(!q||(p[1]+" "+p[2]).toLowerCase().includes(q)));
  const lim=!more&&yr==="all"&&!q;const g0=lim?f.slice(0,12):f;const groups=[];for(const p of g0){let g=groups[groups.length-1];if(!g||g.y!==p[0])groups.push(g={y:p[0],items:[]});g.items.push(p)}
@@ -450,7 +483,7 @@ function applyLang(){const ar=lang==="ar";document.documentElement.lang=lang;doc
  {const tot=cnt.reduce((a,b)=>a+b,0),aw=D.metrics.awaiting||0;$("ptot").textContent=lang==="ar"?`${tot} ${tot>=3&&tot<=10?"أبحاث":"بحثاً"}${aw?`، منها ${aw} قيد الفهرسة`:""}`:`${tot} papers${aw?`, ${aw} awaiting indexing`:""}`}
  const b=$("lang");b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");
  document.title=ar?"د. عمار الصناعي":"Dr. Ammar Alsinai";
- renderAreas();renderChips();renderPubs();renderRows()}
+ renderAreas();renderChips();renderPubs();renderRows();renderNews()}
 
 $("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("aa-lang",lang)}catch(e){}applyLang();draw()});
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;yr=b.dataset.y;renderChips();renderPubs()});
@@ -489,7 +522,7 @@ if(!reduce){let last=performance.now(),hold=0;const tick=now=>{const dt=Math.min
  if(hold>0){hold-=dt;if(hold<=0)dir=-dir}else{k+=dir*dt/6;if(k>=1){k=1;hold=3}if(k<=0){k=0;hold=1}}
  draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 }
-{const ds=document.createElement("script");ds.src="data.js?v="+Date.now();ds.onload=start;ds.onerror=()=>document.body.insertAdjacentHTML("afterbegin",'<p style="margin:0;padding:12px 16px;background:#ef5a43;color:#fff">The site data (data.js) could not be loaded. Please refresh the page.</p>');document.head.appendChild(ds)}
+{const ds=document.createElement("script");ds.src="data.js"+(/github\.io$/.test(location.hostname)?"?v="+Date.now():"");ds.onload=start;ds.onerror=()=>document.body.insertAdjacentHTML("afterbegin",'<p style="margin:0;padding:12px 16px;background:#ef5a43;color:#fff">The site data (data.js) could not be loaded. Please refresh the page.</p>');document.head.appendChild(ds)}
 </script>
 </body>
 </html>
