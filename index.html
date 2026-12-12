@@ -237,19 +237,21 @@ footer p{color:#b5cad6;margin:0 0 18px}
       <ul class="tags" id="htags"></ul>
       <div class="btns">
         <a class="btn pri" href="#publications" data-i="bPubs">Publications</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en">Google Scholar</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Ammar-Alsinai" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg>ResearchGate</a>
+        <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=57222957516" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></svg>Scopus</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Google Scholar</a>
         <a class="btn cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-i="bCv">Download CV</span></a>
       </div>
     </div>
     <aside class="panel">
       <h3 data-i="pTitle">Research at a glance</h3>
       <div class="stats">
-        <div class="stat"><b>77</b><span data-i="fDocs">Scopus documents</span></div>
-        <div class="stat"><b>615</b><span data-i="fCites">Scopus citations</span></div>
-        <div class="stat"><b>15</b><span data-i="fH">Scopus h‑index</span></div>
-        <div class="stat"><b>868</b><span data-i="fRgC">ResearchGate citations</span></div>
-        <div class="stat"><b>18</b><span data-i="fRgH">ResearchGate h‑index</span></div>
-        <div class="stat"><b>204</b><span data-i="fRev">verified peer reviews</span></div>
+        <div class="stat"><b data-m="scopus.docs">77</b><span data-i="fDocs">Scopus documents</span></div>
+        <div class="stat"><b data-m="scopus.cites">615</b><span data-i="fCites">Scopus citations</span></div>
+        <div class="stat"><b data-m="scopus.h">15</b><span data-i="fH">Scopus h‑index</span></div>
+        <div class="stat"><b data-m="rg.cites">868</b><span data-i="fRgC">ResearchGate citations</span></div>
+        <div class="stat"><b data-m="rg.h">18</b><span data-i="fRgH">ResearchGate h‑index</span></div>
+        <div class="stat"><b data-m="reviewsTotal">204</b><span data-i="fRev">verified peer reviews</span></div>
       </div>
       <div class="spark"><div class="cap"><span data-i="pYear">Scopus papers per year</span><span id="ptot"></span></div><div dir="ltr"><div class="sbars" id="sbars"></div><div class="yrs" id="syrs"></div></div></div>
       <p class="src" data-i="src">Scopus, ResearchGate and Web of Science, November 2026.</p>
@@ -276,9 +278,9 @@ footer p{color:#b5cad6;margin:0 0 18px}
     </dl></div>
     <div><table class="met">
       <thead><tr><th></th><th data-i="mPubs">Papers</th><th data-i="mCit">Citations</th><th>h</th></tr></thead>
-      <tbody><tr><td>Scopus</td><td>77</td><td>615</td><td>15</td></tr>
-      <tr><td data-i="mWos">WoS Core Collection</td><td>62</td><td>408</td><td>12</td></tr>
-      <tr><td>ResearchGate</td><td>100</td><td>868</td><td>18</td></tr></tbody>
+      <tbody><tr><td>Scopus</td><td data-m="scopus.docs">77</td><td data-m="scopus.cites">615</td><td data-m="scopus.h">15</td></tr>
+      <tr><td data-i="mWos">WoS Core Collection</td><td data-m="wos.docs">62</td><td data-m="wos.cites">408</td><td data-m="wos.h">12</td></tr>
+      <tr><td>ResearchGate</td><td data-m="rg.docs">100</td><td data-m="rg.cites">868</td><td data-m="rg.h">18</td></tr></tbody>
     </table></div>
   </aside>
 </div></section>
@@ -307,9 +309,9 @@ footer p{color:#b5cad6;margin:0 0 18px}
 <section class="band service" id="service"><div class="wrap">
   <div class="head"><h2 data-i="hService">Editorial service</h2><p data-i="sIntro">Editor and reviewer for international journals in mathematics, chemistry and engineering.</p></div>
   <div class="big">
-    <div><b>204</b><span data-i="rRev">verified reviews</span></div>
-    <div><b>47</b><span data-i="rEdr">verified editor records</span></div>
-    <div><b>64</b><span data-i="rJ">journals reviewed for</span></div>
+    <div><b data-m="reviewsTotal">204</b><span data-i="rRev">verified reviews</span></div>
+    <div><b data-m="editorRecords">47</b><span data-i="rEdr">verified editor records</span></div>
+    <div><b data-m="journalsTotal">64</b><span data-i="rJ">journals reviewed for</span></div>
   </div>
   <div class="svc">
     <div>
@@ -373,7 +375,8 @@ footer p{color:#b5cad6;margin:0 0 18px}
 </div></footer>
 
 <script>
-{
+function start(){
+const D=window.SITE;
 const T={ar:{brand:"د. عمار الصناعي",nAbout:"نبذة",nResearch:"الأبحاث",nPubs:"المنشورات",nService:"الخدمة العلمية",nCv:"الخبرات",nContact:"تواصل",name:"د. عمار الصناعي",role:"أستاذ مساعد في الرياضيات التطبيقية",aff:"قسم علوم الحاسب، <b>كليات عنيزة</b>، عنيزة، القصيم، المملكة العربية السعودية",fDocs:"بحث في سكوبس",fCites:"استشهاد في سكوبس",fH:"مؤشر h",fRev:"تحكيم علمي موثّق",src:"أرقام سكوبس وويب أوف ساينس، نوفمبر 2026.",bPubs:"المنشورات",bScholar:"Google Scholar",cap:"التحكم الاحتوائي: الوكلاء التابعون يتقاربون داخل المنطقة التي يحددها القادة.",hAbout:"نبذة عني",bio1:"أعمل في الرياضيات التطبيقية عند التقاء نظرية المخططات والتفاضل والتكامل الكسري ونظرية التحكم. حصلت على الدكتوراه في الرياضيات من جامعة ميسور بالهند، وأتممت زمالة ما بعد الدكتوراه في جامعة كوفيمبو، ودكتوراه ثانية في الرياضيات التطبيقية من جامعة سي. في. رامان العالمية.",bio2:"تركز أبحاثي الحديثة على تصميم متحكمات مرنة للأنظمة متعددة الوكلاء ذات الرتبة الكسرية، مثل شبكات الطائرات المسيّرة والمركبات والشبكات الكهربائية الذكية، التي يجب أن تصل إلى الإجماع أو الاحتواء رغم التأخير الزمني والأعطال والهجمات السيبرانية. وفي أعمال سابقة طوّرت مؤشرات طوبولوجية وكثيرات حدود للمخططات لدراسة البنى الكيميائية والنانوية، ونماذج رياضية لأوبئة مثل كوفيد-19 وحمى الضنك والتهاب الكبد B.",bio3:"نشرت أكثر من 78 بحثاً في مجلات مفهرسة في سكوبس وSCIE. أعمل محرراً أكاديمياً في مجلة Journal of Mathematics (وايلي) ومجلة PLOS ONE، وتوليت أكثر من 72 مخطوطة، ومحكّماً لأكثر من 50 مجلة دولية. وفي التدريس أسعى لتزويد الطلاب بالأدوات التي توصلهم إلى أهدافهم، وغرس حب التعلم وروح العمل الجماعي.",kPos:"الوظيفة",vPos:"أستاذ مساعد، كليات عنيزة (منذ 2025)",kPhd:"الدكتوراه",vPhd:"الرياضيات، جامعة ميسور، 2022",kEd:"محرر",vEd:"Journal of Mathematics (وايلي)، PLOS ONE",kLang:"اللغات",vLang:"العربية، الإنجليزية",hResearch:"مجالات البحث",hPubs:"المنشورات",phSearch:"ابحث في العناوين والمجلات",hService:"العمل التحريري",sAE:"محرر أكاديمي · 46 سجل تحريري موثّق",mPubs:"الأبحاث",mCit:"الاستشهادات",mWos:"ويب أوف ساينس",sAE2:"محرر أكاديمي",sEB:"عضو هيئة التحرير",sEB2:"عضو هيئة التحرير",hReview:"التحكيم العلمي",rRev:"تحكيم موثّق",rSrc:"موثّقة في ويب أوف ساينس. الأشرطة تبيّن عدد التحكيمات لأعلى تسع مجلات.",rJ:"مجلة حكّمت لها",rEdr:"سجل تحريري موثّق",rHandled:"مخطوطة توليتها كمحرر",hExp:"الخبرات",e1:"أستاذ مساعد",e1b:"قسم علوم الحاسب، كليات عنيزة، السعودية",e2:"باحث ما بعد الدكتوراه",e2b:"قسم الرياضيات، جامعة كوفيمبو، شيموغا، الهند",hEdu:"التعليم",d1:"دكتوراه في الرياضيات التطبيقية",d2:"دكتوراه في الرياضيات",d2b:"جامعة ميسور، الهند",d3:"ماجستير في الرياضيات",d3b:"جامعة سافيتريباي فولي بونه، الهند",d4:"ماجستير في الإدارة والتخطيط الاستراتيجي",d4b:"جامعة إب، اليمن",d5:"بكالوريوس علوم الحاسوب",d5b:"جامعة إب، اليمن",d6:"بكالوريوس الرياضيات (كلية التربية)",d6b:"جامعة إب، اليمن",hContact:"تواصل معي",cText:"للتعاون البحثي أو الإشراف أو الشؤون التحريرية، راسلني عبر البريد الإلكتروني.",bCopy:"نسخ",bMail:"فتح في تطبيق البريد",hProfiles:"الملفات العلمية",all:"الكل",shown:"منشور معروض",none:"لا توجد نتائج مطابقة.",pre:"مسودة",copied:"تم نسخ البريد."},
 en:{all:"All",shown:"publications shown",none:"No publications match.",pre:"Preprint",copied:"Email copied."}};
 
@@ -386,97 +389,9 @@ const AREAS=[
  {k:"model",en:["Mathematical modelling","Epidemic models (COVID-19, dengue, HBV), gene regulation and nanofluid flow."],ar:["النمذجة الرياضية","نماذج الأوبئة (كوفيد-19، الضنك، التهاب الكبد B)، تنظيم الجينات وتدفق الموائع النانوية."]}];
 const GLY={mas:'<circle cx="8" cy="30" r="5"/><circle cx="48" cy="30" r="5"/><circle cx="28" cy="8" r="5"/><circle cx="28" cy="24" r="3.5" class="f"/><path d="M8 30L28 8L48 30Z" fill="none"/>',frac:'<path d="M4 34C14 34 16 8 28 8S42 30 52 20" fill="none"/><path d="M4 34C16 30 22 18 28 16S44 24 52 26" fill="none" class="d"/>',sec:'<path d="M28 4L48 11V22C48 31 38 36 28 38C18 36 8 31 8 22V11Z" fill="none"/><path d="M19 21l6 6 12-12" fill="none" class="a"/>',graph:'<path d="M14 8h28l10 14-10 14H14L4 22Z" fill="none"/><circle cx="14" cy="8" r="3.5"/><circle cx="42" cy="8" r="3.5"/><circle cx="52" cy="22" r="3.5"/><circle cx="42" cy="36" r="3.5"/><circle cx="14" cy="36" r="3.5"/><circle cx="4" cy="22" r="3.5"/>',de:'<path d="M2 20q6-14 12 0t12 0 12 0 12 0" fill="none"/><path d="M2 32h52" fill="none" class="d"/>',model:'<path d="M4 36C14 36 18 6 28 6S42 36 52 36" fill="none"/><path d="M4 8C18 8 22 30 52 34" fill="none" class="a"/>'};
 
-const PUBS=[
-[2026,"Deterministic and stochastic containment control for fractional-order multi-agent systems with mixed time delays and Markovian switching topologies","Research in Mathematics","10.1080/27684830.2026.2704390"],
-[2026,"Theory and chemical applications of the ψk-index of graphs","ChemRxiv","10.26434/chemrxiv.15012289/v1",1],
-[2026,"Fuzzy distributed observer-based containment control for nonlinear fractional-order multi-agent systems with mixed time-varying delays and cyber attack resilience","Cybernetics and Systems","10.1080/01969722.2025.2548525"],
-[2026,"Communication-efficient fault-tolerant control for fractional-order multi-agent systems through LMI-based event-triggering","Measurement and Control","10.1177/00202940261487041"],
-[2026,"A fixed-time fault-tolerant tracking control for fractional-order UAV networks using adaptive fuzzy neural and event-triggered mechanisms","Scientific Reports","10.1038/s41598-026-65044-z"],
-[2026,"Resilient event-triggered consensus control of discrete-time fractional-order multi-agent systems under hybrid cyber attacks","International Journal of Dynamics and Control","10.1007/s40435-026-02243-6"],
-[2026,"Distributed containment control for Caputo fractional-order multi-agent systems under stochastic communication uncertainties and intermittent DoS attacks","Fractal and Fractional","10.3390/fractalfract10080508"],
-[2026,"A control theoretical approach to gene regulation reveals quantitative constraints for dynamic homeostasis in stochastic gene expression","BBA – Molecular Basis of Disease","10.1016/j.bbadis.2026.168219"],
-[2026,"Finite-time adaptive super-twisting sliding mode control of nonlinear off-road electric vehicles with terrain-induced disturbances","Results in Engineering","10.1016/j.rineng.2026.109906"],
-[2026,"An event-based resilient consensus algorithm for secure and low-carbon operation of cyber-physical smart grids","Scientific Reports","10.1038/s41598-026-55442-8"],
-[2026,"Approximate controllability of fractional stochastic differential equations with Hilfer derivative: insights from multivalued maps and fixed-point method","Fixed Point Theory and Algorithms for Sciences and Engineering","10.1186/s13663-026-00825-9"],
-[2026,"Consensus control of fractional-order singular MAS via adaptive pinning under switching topologies","Int. J. of Optimization and Control: Theories & Applications","10.36922/IJOCTA025280123"],
-[2026,"Distributed optimization for transactive energy management in interconnected multi-microgrid systems","Scientific Reports","10.1038/s41598-026-77644-w"],
-[2026,"Exploring boundedness and oscillatory behaviour in impulsive stochastic fractional differential equations: theoretical insights and practical applications","Journal of Interdisciplinary Mathematics","10.47974/JIM-2461"],
-[2026,"Robust adaptive control for delayed fractional-order multi-agent systems with unmodeled cyber-physical attacks","Journal of Applied and Computational Mechanics","10.22055/JACM.2026.48703.5437"],
-[2025,"Robust bipartite containment control of multi-agent systems under stochastic disturbances and false data injection attacks via zero-sum game strategy","Journal of Applied and Computational Mechanics",""],
-[2025,"Oblique stagnation point flow of Maxwell trihybrid nano-material over a stretching cylinder","Journal article",""],
-[2025,"Advancements in analyzing Ulam stability for novel implicit functional equations using inverse Z-transform techniques","Journal of Mathematical Sciences","10.1007/s10958-025-07950-7"],
-[2025,"Bipartite containment control of nonlinear fractional-order multi-agent robotic systems with mixed delays under hostile disturbances","Int. J. of Applied and Computational Mathematics","10.1007/s40819-025-01992-w"],
-[2025,"Optimising consensus efficiency in autonomous vehicle platoons through nonlinear distributed control","Journal of Control and Decision","10.1080/23307706.2025.2532020"],
-[2025,"Graph entropy for adjacently and non-adjacently configured pentagonal structure of carbon nanocones","Current Nanomaterials","10.2174/0124054615278272231128072351"],
-[2025,"Robust resilient base containment control of fractional order multiagent systems with disturbance and time delays","Mathematical Methods in the Applied Sciences","10.1002/mma.10758"],
-[2025,"Exploring the zero-divisor graph over commutative ring: topological examine of algebraic structure","Journal of Applied Mathematics and Computing","10.1007/s12190-024-02260-8"],
-[2025,"Dynamic nonlinear control strategies for resilient heterogeneous vehicle platooning and handling Byzantine attacks in communication networks","Heliyon","10.1016/j.heliyon.2024.e41574"],
-[2025,"Selection of an optimal warehouses using global regular domination in graphs","Int. J. of Mathematics and Mathematical Sciences","10.1155/ijmm/2174609"],
-[2025,"Formation tracking of nonlinear multi-agent systems via Laplacian-free adaptive edge-based control","Int. J. of Networked and Distributed Computing","10.1007/s44227-025-00075-y"],
-[2025,"Higher-order sliding mode observer and fractional-order sliding mode control for precise wildfire tracking in heterogeneous multi-agent systems","Systems Science & Control Engineering","10.1080/21642583.2025.2460440"],
-[2025,"Modeling oil production management with fractional-order dynamics and complexity analysis","Multiscale and Multidisciplinary Modeling, Experiments and Design","10.1007/s41939-025-00850-y"],
-[2025,"Neighbourhood sum-based structural analysis for sodalite system","Current Organic Synthesis","10.2174/0115701794320235240926054912"],
-[2025,"Observer-based event-triggered control for quasi-containment in fractional-order multi-agent systems under DoS attacks","Neural Processing Letters","10.1007/s11063-025-11789-z"],
-[2025,"Optimal strategies for managing Hepatitis B Virus (HBV) infection: a comprehensive approach through education, vaccination, and therapy","Scientific Reports","10.1038/s41598-025-20298-x"],
-[2024,"Distributed delay control strategy for leader-following cyber secure consensus in Riemann–Liouville fractional-order delayed multi-agent systems under denial-of-service attacks","Partial Differential Equations in Applied Mathematics","10.1016/j.padiff.2024.100871"],
-[2024,"Fuzzy adaptive approaches for robust containment control in nonlinear multi-agent systems under false data injection attacks","Fractal and Fractional","10.3390/fractalfract8090506"],
-[2024,"On certain degree based and bond-additive topological indices of dodeca-benzo-circumcorenene","Combinatorial Chemistry & High Throughput Screening","10.2174/0113862073274943231211110011"],
-[2024,"Curcumin-conjugated PAMAM dendrimers of two generations: comparative analysis of physiochemical properties using Adriatic topological indices","ACS Omega","10.1021/acsomega.4c00686"],
-[2024,"Computation of Wiener polynomial and index of line subdivision friendship and line subdivision bifriendship graphs using MATLAB program","Proyecciones (Antofagasta)","10.22199/issn.0717-6279-5584"],
-[2024,"Dynamics and analysis of dengue epidemics: a fractional order SIR model with next-generation matrix methodology","Research Square","10.21203/rs.3.rs-3744826/v2",1],
-[2024,"Computation of structural descriptors of pyrene cored dendrimers through quotient graph approach and its graph entropy measures","Journal of Nanomaterials","10.1155/2024/5482168"],
-[2024,"Hyers stability of AQC functional equation","Dynamics of Continuous, Discrete and Impulsive Systems, Series B",""],
-[2024,"Existence and controllability for second-order functional differential equations with infinite delay and random effects","International Journal of Differential Equations","10.1155/ijde/5541644"],
-[2024,"Numerical investigation of entropy generation on micropolar trihybrid nanofluid flow with blood as base fluid in a channel","Journal of Mathematics","10.1155/2024/9583109"],
-[2024,"The perfect score function and optimized weighted geometric operator for ranking single-valued neutrosophic numbers in the decision-making process","Journal of Mathematics","10.1155/2024/4116205"],
-[2024,"Numerical study of Maxwell nanofluid flow with MWCNT and SWCNT considering quartic autocatalytic reactions and Thompson-Troian slip mechanism","Discover Applied Sciences","10.1007/s42452-024-06243-z"],
-[2024,"Numerical study of unsteady thin film flow and heat transfer of power-law tetra hybrid nanofluid with velocity slip over a stretching sheet using engine oil","Discover Applied Sciences","10.1007/s42452-024-06439-3"],
-[2024,"Numerical study of unsteady thin film flow of power-law tetra hybrid nanofluid with velocity slip effect over a stretching sheet using sodium alginate as base fluid","Discover Applied Sciences","10.1007/s42452-024-06367-2"],
-[2024,"Prediction of properties of boron α-icosahedral nanosheet by bond-additive M-polynomial","Scientific Reports","10.1038/s41598-024-51642-2"],
-[2023,"Computation of neighborhood M-polynomial of cycloparaphenylene and its variants","ACS Omega","10.1021/acsomega.3c07294"],
-[2023,"A theoretical investigation of Caputo variable order fractional differential equations: existence, uniqueness, and stability analysis","Computational and Applied Mathematics","10.1007/s40314-023-02520-6"],
-[2023,"Numerical investigation of the finite thin film flow for hybrid nanofluid with kerosene oil as base fluid over a stretching surface along with the viscous dissipation and variable thermal conductivity effects","Journal of Mathematics","10.1155/2023/3763147"],
-[2023,"Topological space generated by edges neighborhoods of discrete topological graphs","European Chemical Bulletin","10.31838/ECB/2023.12.SI6.380"],
-[2023,"Different types of domination topological indices of some chemical drugs","European Chemical Bulletin","10.31838/ECB/2023.12.5.322"],
-[2023,"Certain topological indices of chemical interconnection networks","European Chemical Bulletin","10.31838/ECB/2023.12.S3.471"],
-[2023,"Degree-based topological descriptors of some derived graphs by using a novel polynomial","European Chemical Bulletin","10.31838/ECB/2023.12.S3.466"],
-[2023,"A perspective approach to study the valency-based irregular indices for benzenoid planar octahedron structures","Journal of Chemistry","10.1155/2023/5512724"],
-[2023,"Stability analysis of a new class of series type additive functional equation in Banach spaces: direct and fixed point techniques","Mathematics","10.3390/math11040887"],
-[2023,"Analysis of controllability of fractional functional random integroevolution equations with delay","Symmetry","10.3390/sym15020290"],
-[2023,"Analysis of the mathematical modelling of COVID-19 by using mild solution with delay Caputo operator","Symmetry","10.3390/sym15020286"],
-[2023,"Classical and fixed point approach to the stability analysis of a bilateral symmetric additive functional equation in fuzzy and random normed spaces","Mathematics","10.3390/math11030681"],
-[2023,"Analysis of fractional stochastic evolution equations by using Hilfer derivative of finite approximate controllability","AIMS Mathematics","10.3934/math.2023821"],
-[2023,"Controllability of fractional stochastic evolution inclusion via Hilfer derivative of fixed point theory","AIMS Mathematics","10.3934/math.20231014"],
-[2023,"On fourth leap Zagreb index of graphs","Discrete Mathematics, Algorithms and Applications","10.1142/S179383092250077X"],
-[2023,"Sharp upper bounds on forgotten and SK indices of cactus graph","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2022.2027605"],
-[2022,"A fuzzy fractional order approach to SIDARTHE epidemic model for COVID-19","Complexity","10.1155/2022/5468696"],
-[2022,"Distance-based structure characterization of PAMAM-related dendrimers nanoparticle","Journal of Nanomaterials","10.1155/2022/2911196"],
-[2022,"Dynamics of COVID-19 using SEIQR epidemic model","Journal of Mathematics","10.1155/2022/2138165"],
-[2022,"Prediction of thermal and energy transport of MHD Sutterby hybrid nanofluid flow with activation energy using Group Method of Data Handling (GMDH)","Computational and Applied Mathematics","10.1007/s40314-022-01995-z"],
-[2022,"Some properties of whole edge domination in graphs","Applied Mathematics & Information Sciences","10.18576/amis/160303"],
-[2022,"Strong total monophonic problems in product graphs, networks, and its computational complexity","Journal of Mathematics","10.1155/2022/6194734"],
-[2022,"The eccentric Zagreb indices for the subdivision of some graphs and their applications","Applied Mathematics & Information Sciences","10.18576/amis/160308"],
-[2022,"The Hn-edge domination in graphs","Information Sciences Letters","10.18576/isl/110503"],
-[2022,"The stability or instability of co-even domination in graphs","Applied Mathematics & Information Sciences","10.18576/amis/160309"],
-[2022,"Theoretical analysis of superphenalene using different kinds of VDB indices","Journal of Chemistry","10.1155/2022/5683644"],
-[2022,"Special intersection graph in the topological graphs","Preprint","",1],
-[2021,"Sombor index of some nanostructures","Journal of Prime Research in Mathematics",""],
-[2021,"Reciprocal leap indices of some wheel related graphs","Journal of Prime Research in Mathematics",""],
-[2021,"Leap Zagreb indices for the central graph of graph","Journal of Prime Research in Mathematics",""],
-[2021,"Distance and degree based topological polynomial and indices of X-level wheel graph","Journal of Prime Research in Mathematics",""],
-[2021,"Topological properties of graphene using ψk-polynomial","Proceedings of the Jangjeon Mathematical Society","10.17777/pjms2021.24.3.375"],
-[2021,"An improved fast error convergence topology for PDα-type fractional-order ILC","Journal of Interdisciplinary Mathematics","10.1080/09720502.2021.1984567"],
-[2021,"Closed formulas of topological properties for Remdesivir (C27H35N6O8P)","Chemical Methodologies","10.22034/chemm.2021.138611"],
-[2021,"Domination topological properties of carbidopa-levodopa used for treatment Parkinson's disease by using φp-polynomial","Eurasian Chemical Communications","10.22034/ecc.2021.295039.1203"],
-[2021,"HDR degree based indices and MhR-polynomial for the treatment of COVID-19","Biointerface Research in Applied Chemistry","10.33263/BRIAC126.72147225"],
-[2021,"On reciprocals leap indices of graphs","International Journal of Analysis and Applications","10.28924/2291-8639-19-2021-1"],
-[2021,"On reciprocal leap function of graph","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2021.1882154"],
-[2021,"On the ψk-polynomial of graph","Eurasian Chemical Communications","10.22034/ecc.2021.274069.1138"],
-[2021,"On topological aspects of silicate network using M-polynomial","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2021.1977486"],
-[2021,"Some new degree based topological indices of h-naphtalenic graph via M-polynomial approach","Eurasian Chemical Communications","10.22034/ecc.2021.300393.1223"],
-[2020,"An atlas of different distances sets polynomials of graphs of order at most six","International Journal of Mathematics and its Applications",""]];
+const PUBS=D.pubs;
 
-const REV=[["Combinatorial Chemistry and High Throughput Screening", 33], ["Discrete Mathematics, Algorithms and Applications", 13], ["Scientific Reports", 13], ["Partial Differential Equations in Applied Mathematics", 11], ["Eurasian Chemical Communications", 10], ["International Journal of Fuzzy Systems", 10], ["Plos One", 10], ["The European Physical Journal Plus", 9], ["Current Organic Chemistry", 7], ["Applied Artificial Intelligence", 4], ["Complex & Intelligent Systems", 4], ["Annals of Mathematics and Physics", 3], ["Automatika", 3], ["Dynamics of Continuous, Discrete and Impulsive Systems Series B: Applications and Algorithms", 3], ["Engineering and Technology Journal", 3], ["International Journal of Dynamics and Control", 3], ["Journal of Computational and Nonlinear Dynamics", 3], ["Journal of Function Spaces", 3], ["Biointerface Research in Applied Chemistry", 2], ["Circuits, Systems, and Signal Processing", 2], ["Discrete Applied Mathematics", 2], ["Electronic Journal of Graph Theory and Applications", 2], ["Gastroenterology Research and Practice", 2], ["Intelligent Automation and Soft Computing (Autosoft Journal)", 2], ["International Journal of Applied and Computational Mathematics", 2], ["International Transactions on Electrical Energy Systems", 2], ["Journal of Inequalities and Applications", 2], ["Journal of Intelligent & Fuzzy Systems", 2], ["MethodsX", 2], ["Special Matrices", 2], ["Twms Journal of Applied and Engineering Mathematics", 2], ["ACS Omega", 1], ["Advances in Mechanical Engineering", 1], ["American Journal of Applied Mathematics", 1], ["American Journal of Computational Mathematics", 1], ["Applied Engineering and Sustainable Developments (AESD)", 1], ["Applied Mathematics - A Journal of Chinese Universities", 1], ["Applied Mathematics and Information Sciences", 1], ["Asian Journal of Mathematics and Computer Research", 1], ["BMC Cardiovascular Disorders", 1], ["Chaos, Solitons & Fractals", 1], ["Complexity", 1], ["Engineering Science and Technology, an International Journal", 1], ["Fractal and Fractional", 1], ["IEEE Internet of Things Journal", 1], ["IEEE Transactions on Industrial Informatics", 1], ["International Journal of Mathematics and Mathematical Sciences", 1], ["International Journal of Physics Research and Applications", 1], ["Journal of Applied Mathematics", 1], ["Journal of Computational and Cognitive Engineering", 1], ["Journal of Experimental and Theoretical Artificial Intelligence", 1], ["Journal of Mathematical Sciences", 1], ["Journal of Mathematics", 1], ["Journal of Plant Science and Phytopathology", 1], ["Journal of Robotics", 1], ["Letters in Applied NanoBioScience", 1], ["Malaysian Journal of Mathematical Sciences", 1], ["Materials International", 1], ["Mathematical Methods in the Applied Sciences", 1], ["Ocean Engineering", 1], ["PLoS Neglected Tropical Diseases", 1], ["Proceedings of the Jangjeon Mathematical Society", 1], ["Social Network Analysis and Mining", 1], ["ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik", 1]];
+const REV=D.reviews;
 const PROF=[["Google Scholar","https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en"],["ORCID","https://orcid.org/0000-0002-5221-0574","0000-0002-5221-0574"],["Scopus","http://www.scopus.com/inward/authorDetails.url?authorID=57222957516","57222957516"],["ResearchGate","https://www.researchgate.net/profile/Ammar-Alsinai"],["Web of Science","https://www.webofscience.com/wos/author/rid/AAK-1025-2021","AAK-1025-2021"],["LinkedIn","https://www.linkedin.com/in/dr-ammar-alsinai-6930241b9/"],["Semantic Scholar","https://www.semanticscholar.org/author/Ammar-Alsinai/2332386467"],["Academia.edu","https://uni-mysore.academia.edu/AmmarAlsinai"]];
 
 
@@ -485,29 +400,31 @@ ar:{bContact:"تواصل",pTitle:"الأبحاث في لمحة",fRgC:"استشه
 Object.assign(T.ar,X.ar);T.en=Object.assign(T.en||{},X.en);
 const COL=["var(--ind)","var(--teal)","var(--ver)","#2f8f5b","var(--amb)","#b8326e"];
 const SK=["Spectral graph theory","Algebraic graph theory","Domination in graphs","Topological indices","Graph entropy","Caputo derivative","Hilfer derivative","Fractional differential equations","Stochastic differential equations","Delay differential equations","Ulam–Hyers stability","Adaptive control","Sliding mode control","Event-triggered control","Fuzzy & neural control","Multi-agent systems","Nonlinear dynamics","Epidemic modelling"];
-const HT={en:["Multi-agent systems","Fractional calculus","Graph theory","Control theory"],ar:["الأنظمة متعددة الوكلاء","التفاضل والتكامل الكسري","نظرية المخططات","نظرية التحكم"]};
+const HT={en:["Graph theory","Control theory","Multi-agent systems","Fractional calculus"],ar:["نظرية المخططات","نظرية التحكم","الأنظمة متعددة الوكلاء","التفاضل والتكامل الكسري"]};
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const EN={};document.querySelectorAll("[data-i]").forEach(e=>EN[e.dataset.i]=e.innerHTML||T.en[e.dataset.i]||"");
+{const u=String(D.metrics.updated||"").split("-"),dt=u[1]?new Date(+u[0],+u[1]-1,1):null,f=l=>dt?" "+new Intl.DateTimeFormat(l,{month:"long",year:"numeric"}).format(dt):"",aw=D.metrics.awaiting||0;EN.src=`Scopus, ResearchGate and Web of Science,${f("en")}.`;T.ar.src=`سكوبس وريسيرش جيت وويب أوف ساينس،${f("ar-u-nu-latn")}.`;EN.ySrc="Scopus papers per year"+(aw?`, including ${aw} paper${aw>1?"s":""} awaiting indexing`:"");T.ar.ySrc="أبحاث سكوبس في كل سنة"+(aw?(aw===1?"، يشمل بحثاً واحداً لم يُفهرس بعد":aw===2?"، تشمل بحثين لم يُفهرسا بعد":`، تشمل ${aw} أبحاث لم تُفهرس بعد`):"");}
 let lang="en",yr="all",more=false,revAll=false;
 try{lang=localStorage.getItem("aa-lang")||"en"}catch(e){}
 const t=k=>(lang==="ar"&&T.ar[k])||T.en[k]||EN[k]||k;
 const $=id=>document.getElementById(id);
 
-const SC={2021:13,2022:10,2023:12,2024:12,2025:15,2026:17};
+const SC=D.scopusYears;
 const YEARS=Object.keys(SC).map(Number);
 const cnt=YEARS.map(y=>SC[y]);
 const mx=Math.max(...cnt);
+const NOW=Math.max(...YEARS);
 
 function renderStatic(){
- $("ybars").innerHTML=YEARS.map((y,i)=>`<div class="col${y===2026?" now":""}"><b>${cnt[i]}</b><i style="height:${cnt[i]/mx*100}%"></i></div>`).join("").replace(/<b>(\d+)<\/b><i style="height:([\d.]+)%">/g,(m,n,h)=>`<b>${n}</b><i style="height:calc(${h}% - 26px)">`);
+ $("ybars").innerHTML=YEARS.map((y,i)=>`<div class="col${y===NOW?" now":""}"><b>${cnt[i]}</b><i style="height:${cnt[i]/mx*100}%"></i></div>`).join("").replace(/<b>(\d+)<\/b><i style="height:([\d.]+)%">/g,(m,n,h)=>`<b>${n}</b><i style="height:calc(${h}% - 26px)">`);
  $("ylab").innerHTML=YEARS.map(y=>`<span>${y}</span>`).join("");
- $("sbars").innerHTML=YEARS.map((y,i)=>`<i class="${y===2026?"now":""}" style="height:${Math.max(6,cnt[i]/mx*100)}%" title="${y}: ${cnt[i]}"></i>`).join("");
+ $("sbars").innerHTML=YEARS.map((y,i)=>`<i class="${y===NOW?"now":""}" style="height:${Math.max(6,cnt[i]/mx*100)}%" title="${y}: ${cnt[i]}"></i>`).join("");
  $("syrs").innerHTML=YEARS.map(y=>`<span>${String(y).slice(2)}</span>`).join("");
  $("skills").innerHTML=SK.map(s=>`<li dir="ltr">${s}</li>`).join("");
 }
 const RX={mas:/multi-?agent|consensus|containment|platoon|\bformation|\bUAV|smart grid|microgrid|sliding mode|\bILC\b/i,frac:/fraction|Caputo|Hilfer|Riemann/i,sec:/attack|\bDoS\b|resilien|fault|Byzantine|secure|cyber|event-trigger|event-based|hostile/i,graph:/graph|\bind(?:ex|ices)\b|polynomial|domination|Zagreb|dendrimer|topological|structur|descriptor/i,de:/differential equation|functional equation|evolution (?:equation|inclusion)|integroevolution|Ulam|Hyers|existence|controllability|impulsive|mild solution/i,model:/epidemic|modell?ing|dengue|hepatitis|\bgene\b|nanofluid|nano-material|\bflow\b|decision-making/i};
-const AT=PUBS.map(p=>Object.keys(RX).filter(k=>RX[k].test(p[1])));
+const AT=PUBS.map(p=>p[5]?String(p[5]).split(/\s+/):Object.keys(RX).filter(k=>RX[k].test(p[1])));
 const inArea=k=>PUBS.filter((p,i)=>AT[i].includes(k));
 Object.assign(T.en,{apNew:"newest first",apClose:"Close"});Object.assign(T.ar,{apNew:"الأحدث أولاً",apClose:"إغلاق"});
 const nP=n=>lang==="ar"?`${n} ${n>=3&&n<=10?"أبحاث":"بحثاً"}`:`${n} paper${n===1?"":"s"}`;
@@ -518,7 +435,7 @@ function openArea(k){const i=AREAS.findIndex(a=>a.k===k),L=inArea(k),d=$("ap");d
  if(!d.open)d.showModal();d.querySelector(".apl").scrollTop=0}
 $("areas").addEventListener("click",e=>{const b=e.target.closest(".open");if(b)openArea(b.dataset.k)});
 $("ap").addEventListener("click",e=>{const d=$("ap");if(e.target===d||e.target.closest("#apx"))d.close()});
-function renderChips(){const opts=["all",2026,2025,2024,2023,2022,2021,"≤2020"];$("chips").innerHTML=opts.map(o=>`<button type="button" class="chip" data-y="${o}" aria-pressed="${String(o)===String(yr)}">${o==="all"?t("all"):o}</button>`).join("")}
+function renderChips(){const opts=["all",...[...new Set(PUBS.map(p=>p[0]).filter(y=>y>2020))].sort((a,b)=>b-a),"≤2020"];$("chips").innerHTML=opts.map(o=>`<button type="button" class="chip" data-y="${o}" aria-pressed="${String(o)===String(yr)}">${o==="all"?t("all"):o}</button>`).join("")}
 function renderPubs(){const q=$("q").value.trim().toLowerCase();const f=PUBS.filter(p=>(yr==="all"||(yr==="≤2020"?p[0]<=2020:String(p[0])===yr))&&(!q||(p[1]+" "+p[2]).toLowerCase().includes(q)));
  const lim=!more&&yr==="all"&&!q;const g0=lim?f.slice(0,12):f;const groups=[];for(const p of g0){let g=groups[groups.length-1];if(!g||g.y!==p[0])groups.push(g={y:p[0],items:[]});g.items.push(p)}
  $("list").innerHTML=groups.map(g=>`<div class="yg"><div class="y">${g.y}</div><div>${g.items.map(p=>`<div class="pub"><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2])}${p[4]?`<span class="tag">${t("pre")}</span>`:""}</div></div>${p[3]?`<a class="doi" href="https://doi.org/${esc(p[3])}">DOI ↗</a>`:"<span></span>"}</div>`).join("")}</div></div>`).join("")||`<p class="empty">${t("none")}</p>`;
@@ -530,7 +447,7 @@ function applyLang(){const ar=lang==="ar";document.documentElement.lang=lang;doc
  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.innerHTML=ar&&T.ar[k]?T.ar[k]:(EN[k]||T.en[k]||"")});
  $("q").placeholder=ar?T.ar.phSearch:"Search titles and journals";
  $("htags").innerHTML=HT[lang].map(x=>`<li>${x}</li>`).join("");
- $("ptot").textContent=lang==="ar"?"79 بحثاً، منها 2 قيد الفهرسة":"79 papers, 2 awaiting indexing";
+ {const tot=cnt.reduce((a,b)=>a+b,0),aw=D.metrics.awaiting||0;$("ptot").textContent=lang==="ar"?`${tot} ${tot>=3&&tot<=10?"أبحاث":"بحثاً"}${aw?`، منها ${aw} قيد الفهرسة`:""}`:`${tot} papers${aw?`, ${aw} awaiting indexing`:""}`}
  const b=$("lang");b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");
  document.title=ar?"د. عمار الصناعي":"Dr. Ammar Alsinai";
  renderAreas();renderChips();renderPubs();renderRows()}
@@ -542,6 +459,7 @@ $("revmore").addEventListener("click",e=>{if(e.target.id==="revbtn"){revAll=!rev
 $("morebox").addEventListener("click",e=>{if(e.target.id==="more"){more=true;renderPubs()}});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("aliiammar1985@gmail.com");$("copied").textContent=t("copied")}catch(e){const r=document.createRange();r.selectNodeContents($("em"));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 renderStatic();applyLang();
+{const v={reviewsTotal:REV.reduce((a,r)=>a+r[1],0),journalsTotal:REV.length};document.querySelectorAll("[data-m]").forEach(e=>{const k=e.dataset.m,x=k in v?v[k]:k.split(".").reduce((o,p)=>o&&o[p],D.metrics);if(x!=null&&x!=="")e.textContent=x})}
 let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}})();
 document.querySelectorAll(".cvbtn").forEach(a=>a.addEventListener("click",async ev=>{if(!dl)return;ev.preventDefault();const m=$("cvmsg");try{const r=await fetch("Ammar_Alsinai_CV.pdf");const b=await r.blob();await dl.save({filename:"Ammar_Alsinai_CV.pdf",data:b});m.textContent=t("cvOk")}catch(e){if(e&&e.code==="declined"){m.textContent=t("cvNo")}else{window.open(a.href,"_blank","noopener")}}}));
 
@@ -571,6 +489,7 @@ if(!reduce){let last=performance.now(),hold=0;const tick=now=>{const dt=Math.min
  if(hold>0){hold-=dt;if(hold<=0)dir=-dir}else{k+=dir*dt/6;if(k>=1){k=1;hold=3}if(k<=0){k=0;hold=1}}
  draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 }
+{const ds=document.createElement("script");ds.src="data.js?v="+Date.now();ds.onload=start;ds.onerror=()=>document.body.insertAdjacentHTML("afterbegin",'<p style="margin:0;padding:12px 16px;background:#ef5a43;color:#fff">The site data (data.js) could not be loaded. Please refresh the page.</p>');document.head.appendChild(ds)}
 </script>
 </body>
 </html>

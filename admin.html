@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة الموقع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f5;--ink:#0f1c26;--mute:#566472;--rule:#d9e3e8;--card:#fff;--deep:#0a1c2a;--teal:#0e8a94;--teal2:#0b6a75;--ver:#ef5a43;--ok:#22764a;--err:#b8321f;--tint:#e3f1f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding-inline:16px}
+header{background:linear-gradient(120deg,#0a1c2a,#0d3644);color:#fff}
+header .w{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-block:18px}
+header h1{margin:0 0 0 auto;font-size:22px}
+header a{color:#7fe0e7;font-weight:600}
+#conn{font-size:13.5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+#conn.on{background:#1f6f4a}
+nav{background:var(--card);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+nav button:hover{background:var(--tint)}
+nav button[aria-selected=true]{background:var(--teal);color:#fff}
+main{padding-block:24px 80px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+h2{margin:0 0 6px;font-size:22px}
+.sub{margin:0 0 18px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.f{margin-bottom:16px}
+input,textarea,select{width:100%;font:16px Inter,"IBM Plex Sans Arabic",sans-serif;padding:10px 14px;min-height:46px;border:1.5px solid var(--rule);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+:focus-visible{outline:3px solid #ffb4a6;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--teal);background:#fff;color:var(--teal2);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.pri:hover{background:var(--teal2)}
+.btn.red{border-color:var(--err);color:var(--err)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-bottom:10px}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--tint);color:var(--teal2);margin:2px 0 0 4px}
+.tag.pre{background:#fdf1d8;color:#8a5a00}
+.list{border-top:1px solid var(--rule)}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:start}
+.it .y{font:700 16px Inter,sans-serif;color:var(--teal2)}
+.it .t{font-weight:600;line-height:1.45}
+.it .j{color:var(--mute);font-size:14px;font-style:italic}
+.it .b{display:flex;gap:6px}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stat div{background:var(--tint);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:700 26px/1.1 Inter,sans-serif;color:var(--teal2)}
+.stat span{font-size:13.5px;color:var(--mute)}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.rv input{min-height:40px;padding:6px 10px;text-align:center}
+.yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.yrs .f{margin:0}
+ol.steps{margin:0 0 18px;padding-inline-start:22px}
+ol.steps li{margin-bottom:6px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:620px;margin:0 auto;padding:14px 18px;border-radius:14px;color:#fff;background:var(--deep);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-weight:500;transform:translateY(140%);transition:transform .25s;z-index:20}
+#toast.show{transform:none}
+#toast.ok{background:var(--ok)}#toast.err{background:var(--err)}
+[dir=ltr]{text-align:left}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.areas{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:44px minmax(0,1fr)}.it .b{grid-column:2}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>لوحة إدارة الموقع</h1>
+  <span id="conn">غير متصل</span>
+  <a href="./" target="_blank" rel="noopener">عرض الموقع ↗</a>
+</div></header>
+<nav><div class="w" role="tablist">
+  <button type="button" role="tab" data-tab="add">بحث جديد</button>
+  <button type="button" role="tab" data-tab="pubs">الأبحاث</button>
+  <button type="button" role="tab" data-tab="rev">التحكيم</button>
+  <button type="button" role="tab" data-tab="cv">السيرة الذاتية</button>
+  <button type="button" role="tab" data-tab="met">الأرقام</button>
+  <button type="button" role="tab" data-tab="setup">الإعداد</button>
+</div></nav>
+
+<main class="w">
+<p id="loading" class="hint">جارٍ تحميل بيانات الموقع…</p>
+
+<section id="add" hidden><div class="card">
+  <h2 id="addH">إضافة بحث جديد</h2>
+  <p class="sub">الصق رابط DOI واضغط «جلب البيانات»، فتمتلئ الخانات تلقائياً. راجعها ثم احفظ.</p>
+  <div class="f"><label for="fDoi">DOI</label>
+    <div class="row2"><input id="fDoi" dir="ltr" placeholder="10.1038/s41598-026-65044-z"><button type="button" class="btn" id="bDoi">جلب البيانات</button></div></div>
+  <div class="f"><label for="fTitle">عنوان البحث</label><textarea id="fTitle" dir="ltr"></textarea></div>
+  <div class="row">
+    <div class="f" style="grid-column:span 2"><label for="fJournal">المجلة</label><input id="fJournal" dir="ltr" list="jList"></div>
+    <div class="f"><label for="fYear">السنة</label><input id="fYear" type="number" inputmode="numeric" dir="ltr"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="fPre"> مسودة (Preprint) لم تُنشر في مجلة بعد</label>
+  <label class="chk" id="scWrap"><input type="checkbox" id="fScopus"> البحث مفهرس في سكوبس: أضف 1 إلى عدد أبحاث سكوبس وإلى عدد سنة النشر في الرسم البياني</label>
+  <div class="f" style="margin-top:14px"><label>يظهر في بطاقات المجالات</label>
+    <div class="areas" id="fAreas"></div>
+    <p class="hint">تُختار المجالات تلقائياً من كلمات العنوان، ويمكنك تغييرها.</p></div>
+  <div class="acts"><button type="button" class="btn pri" id="bSave">حفظ البحث</button><button type="button" class="btn" id="bCancel" hidden>إلغاء التعديل</button></div>
+</div></section>
+
+<section id="pubs" hidden><div class="card">
+  <h2>كل الأبحاث</h2>
+  <p class="sub" id="pubCount"></p>
+  <div class="f"><input id="pq" type="search" placeholder="ابحث في العناوين والمجلات" aria-label="ابحث في الأبحاث"></div>
+  <div class="list" id="pubList"></div>
+</div></section>
+
+<section id="rev" hidden>
+  <div class="card">
+    <h2>إضافة تحكيم</h2>
+    <p class="sub">اكتب اسم المجلة (أو اخترها من القائمة) وعدد التحكيمات الجديدة.</p>
+    <div class="stat" id="revStat"></div>
+    <div class="row">
+      <div class="f" style="grid-column:span 2"><label for="rJ">المجلة</label><input id="rJ" dir="ltr" list="rList"></div>
+      <div class="f"><label for="rN">العدد</label><input id="rN" type="number" min="1" value="1" inputmode="numeric" dir="ltr"></div>
+    </div>
+    <div class="acts"><button type="button" class="btn pri" id="bRev">إضافة التحكيم</button></div>
+  </div>
+  <div class="card">
+    <h2>التحكيمات حسب المجلة</h2>
+    <p class="sub">عدّل أي رقم ثم اضغط «حفظ التعديلات». اجعل الرقم 0 لحذف المجلة.</p>
+    <div id="revList"></div>
+    <div class="acts" style="margin-top:16px"><button type="button" class="btn pri" id="bRevAll">حفظ التعديلات</button></div>
+  </div>
+</section>
+
+<section id="cv" hidden><div class="card">
+  <h2>تحديث السيرة الذاتية</h2>
+  <p class="sub">اختر ملف PDF الجديد. سيحل محل الملف الحالي، ويبقى زر «تحميل السيرة الذاتية» في الموقع كما هو.</p>
+  <p><a class="btn sm" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener">فتح السيرة الحالية ↗</a></p>
+  <div class="f"><label for="cvFile">ملف السيرة الذاتية (PDF)</label><input id="cvFile" type="file" accept="application/pdf,.pdf"></div>
+  <div class="acts"><button type="button" class="btn pri" id="bCv">رفع السيرة الجديدة</button></div>
+</div></section>
+
+<section id="met" hidden><div class="card">
+  <h2>أرقام الموقع</h2>
+  <p class="sub">هذه الأرقام تظهر في أعلى الموقع وفي جدول المؤشرات. عدد التحكيمات وعدد المجلات يُحسبان تلقائياً.</p>
+  <div id="metForm"></div>
+  <h2 style="margin-top:22px;font-size:19px">أبحاث سكوبس في كل سنة</h2>
+  <p class="sub" id="ySum"></p>
+  <div class="yrs" id="yForm"></div>
+  <div class="acts" style="margin-top:12px"><button type="button" class="btn sm" id="bYear">إضافة سنة</button></div>
+  <div class="acts" style="margin-top:22px"><button type="button" class="btn pri" id="bMet">حفظ الأرقام</button></div>
+</div></section>
+
+<section id="setup" hidden><div class="card">
+  <h2>ربط اللوحة بحسابك في GitHub</h2>
+  <p class="sub">تحتاج اللوحة إلى «مفتاح» من GitHub لتحفظ التعديلات في موقعك. تفعل هذا مرة واحدة على كل جهاز.</p>
+  <ol class="steps">
+    <li>اضغط الزر بالأسفل لفتح صفحة إنشاء المفتاح في GitHub. الاسم والصلاحية مكتوبان مسبقاً.</li>
+    <li>في قسم <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">ammar-alsinai.github.io</b>.</li>
+    <li>تأكد أن صلاحية <b dir="ltr">Contents</b> هي <b dir="ltr">Read and write</b>.</li>
+    <li>اضغط <b dir="ltr">Generate token</b> في أسفل الصفحة، ثم انسخ المفتاح الذي يبدأ بـ <b dir="ltr">github_pat_</b>.</li>
+    <li>الصقه في الخانة هنا واضغط «حفظ المفتاح».</li>
+  </ol>
+  <p><a class="btn" id="tokLink" target="_blank" rel="noopener">إنشاء المفتاح في GitHub ↗</a></p>
+  <div class="f"><label for="tok">المفتاح</label><input id="tok" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+  <div class="acts"><button type="button" class="btn pri" id="bTok">حفظ المفتاح</button><button type="button" class="btn red" id="bTokDel">حذف المفتاح من هذا الجهاز</button></div>
+  <p class="hint" style="margin-top:14px">يُحفظ المفتاح في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. لا تشاركه مع أحد. إذا انتهت صلاحيته بعد سنة، أنشئ مفتاحاً جديداً بالطريقة نفسها.</p>
+</div></section>
+</main>
+
+<datalist id="jList"></datalist><datalist id="rList"></datalist>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const OWNER="ammar-alsinai",REPO="ammar-alsinai.github.io",BR="main",API=`https://api.github.com/repos/${OWNER}/${REPO}`,KEY="aa-gh-token";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RX={mas:/multi-?agent|consensus|containment|platoon|\bformation|\bUAV|smart grid|microgrid|sliding mode|\bILC\b/i,frac:/fraction|Caputo|Hilfer|Riemann/i,sec:/attack|\bDoS\b|resilien|fault|Byzantine|secure|cyber|event-trigger|event-based|hostile/i,graph:/graph|\bind(?:ex|ices)\b|polynomial|domination|Zagreb|dendrimer|topological|structur|descriptor/i,de:/differential equation|functional equation|evolution (?:equation|inclusion)|integroevolution|Ulam|Hyers|existence|controllability|impulsive|mild solution/i,model:/epidemic|modell?ing|dengue|hepatitis|\bgene\b|nanofluid|nano-material|\bflow\b|decision-making/i};
+const AN={graph:"نظرية المخططات والمخططات الكيميائية",mas:"الأنظمة متعددة الوكلاء والتحكم",frac:"التفاضل والتكامل الكسري",sec:"التحكم المرن والآمن",de:"المعادلات التفاضلية والدالية",model:"النمذجة الرياضية"};
+const auto=t=>Object.keys(RX).filter(k=>RX[k].test(t||""));
+const areasOf=p=>p[5]?String(p[5]).split(/\s+/).filter(k=>AN[k]):auto(p[1]);
+let TOKEN="";try{TOKEN=localStorage.getItem(KEY)||""}catch(e){}
+let D=null,EDIT=null,touched=false;
+
+/* GitHub API */
+async function gh(path,opt={},anon=false){
+ const h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})};
+ if(TOKEN&&!anon)h.Authorization="Bearer "+TOKEN;
+ const r=await fetch(API+path,{...opt,headers:h,cache:"no-store"});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.message||("HTTP "+r.status));e.status=r.status;throw e}
+ return j}
+function b64(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const parse=t=>JSON.parse(t.slice(t.indexOf("=")+1).trim().replace(/;\s*$/,""));
+const ser=d=>"window.SITE={\n"+Object.keys(d).map(k=>JSON.stringify(k)+":"+(Array.isArray(d[k])?"[\n"+d[k].map(x=>JSON.stringify(x)).join(",\n")+"\n]":JSON.stringify(d[k]))).join(",\n")+"\n};\n";
+async function load(anon){const f=await gh(`/contents/data.js?ref=${BR}`,{},anon);return{sha:f.sha,data:parse(unb64(f.content))}}
+function errMsg(e){
+ if(e.status===401)return "المفتاح غير صالح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً من تبويب «الإعداد».";
+ if(e.status===403||e.status===404)return "المفتاح لا يملك صلاحية الكتابة على موقعك. تأكد من اختيار المستودع ammar-alsinai.github.io وصلاحية Contents: Read and write.";
+ if(e.status===409)return "تغيّر الملف أثناء الحفظ. أعد المحاولة.";
+ if(e.status===422)return "رفض GitHub الملف: "+e.message;
+ return "تعذّر الاتصال بـ GitHub: "+e.message}
+async function commit(msg,mutate){
+ if(!TOKEN){toast("أضف مفتاح GitHub أولاً من تبويب «الإعداد».","err");show("setup");return false}
+ busy(true);
+ try{
+  const {sha,data}=await load();
+  if(mutate(data)===false)return false;
+  await gh("/contents/data.js",{method:"PUT",body:JSON.stringify({message:msg,content:b64(new TextEncoder().encode(ser(data))),sha,branch:BR})});
+  D=data;renderAll();setConn(true);
+  toast("تم الحفظ ✓ يظهر التحديث على موقعك خلال دقيقة إلى ثلاث دقائق.","ok");return true
+ }catch(e){toast(errMsg(e),"err");return false}
+ finally{busy(false)}}
+
+/* UI helpers */
+let tt;function toast(m,k=""){const t=$("toast");t.textContent=m;t.className="show "+k;clearTimeout(tt);tt=setTimeout(()=>t.className=k,k==="err"?9000:5500)}
+function busy(on){document.querySelectorAll("main button").forEach(b=>b.disabled=on)}
+function setConn(on){const c=$("conn");c.textContent=on?"متصل بـ GitHub ✓":(TOKEN?"المفتاح محفوظ":"غير متصل");c.className=on?"on":""}
+function show(id){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==id);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id));try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
+
+/* add / edit paper */
+$("fAreas").innerHTML=Object.keys(AN).map(k=>`<label class="chk"><input type="checkbox" value="${k}"> ${AN[k]}</label>`).join("");
+const boxes=()=>[...$("fAreas").querySelectorAll("input")];
+function syncAreas(){if(touched)return;const a=auto($("fTitle").value);boxes().forEach(b=>b.checked=a.includes(b.value))}
+$("fTitle").addEventListener("input",syncAreas);
+$("fAreas").addEventListener("change",()=>touched=true);
+function resetForm(){EDIT=null;touched=false;["fDoi","fTitle","fJournal"].forEach(i=>$(i).value="");$("fYear").value=new Date().getFullYear();$("fPre").checked=false;$("fScopus").checked=false;syncAreas();$("addH").textContent="إضافة بحث جديد";$("bSave").textContent="حفظ البحث";$("bCancel").hidden=true;$("scWrap").hidden=false}
+const cleanDoi=d=>d.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,"").replace(/^doi:\s*/i,"");
+const txt=s=>{const t=document.createElement("textarea");t.innerHTML=String(s||"").replace(/<[^>]+>/g,"");return t.value.replace(/\s+/g," ").trim()};
+$("bDoi").addEventListener("click",async()=>{
+ const d=cleanDoi($("fDoi").value);if(!d){toast("الصق رابط DOI أولاً.","err");return}
+ $("fDoi").value=d;busy(true);
+ try{
+  const r=await fetch("https://api.crossref.org/works/"+d.split("/").map(encodeURIComponent).join("/"));
+  if(!r.ok)throw 0;
+  const m=(await r.json()).message;
+  $("fTitle").value=txt((m.title||[])[0]);
+  $("fJournal").value=txt((m["container-title"]||[])[0])||txt(((m.institution||[])[0]||{}).name)||txt(m.publisher);
+  const dd=m.published||m["published-online"]||m["published-print"]||m.issued||m.created,y=dd&&dd["date-parts"]&&dd["date-parts"][0][0];
+  if(y)$("fYear").value=y;
+  $("fPre").checked=m.type==="posted-content";
+  touched=false;syncAreas();
+  toast("تم جلب بيانات البحث. راجعها ثم اضغط «حفظ البحث».","ok")
+ }catch(e){toast("لم أجد هذا الـ DOI. تأكد منه أو اكتب البيانات بنفسك.","err")}
+ finally{busy(false)}});
+$("bCancel").addEventListener("click",()=>{resetForm();show("pubs")});
+$("bSave").addEventListener("click",async()=>{
+ const y=parseInt($("fYear").value,10),t=$("fTitle").value.replace(/\s+/g," ").trim(),j=$("fJournal").value.trim(),doi=cleanDoi($("fDoi").value),pre=$("fPre").checked;
+ if(!t){toast("اكتب عنوان البحث.","err");return}
+ if(!(y>1950&&y<2100)){toast("اكتب سنة صحيحة.","err");return}
+ const sel=boxes().filter(b=>b.checked).map(b=>b.value),au=auto(t);
+ const same=sel.length===au.length&&sel.every(k=>au.includes(k));
+ const ov=same?"":(sel.join(" ")||"-");
+ const p=[y,t,j,doi];if(pre||ov)p.push(pre?1:0);if(ov)p.push(ov);
+ const wasEdit=EDIT,sc=!EDIT&&$("fScopus").checked;
+ const ok=await commit(EDIT?"Edit publication":"Add publication: "+t.slice(0,60),data=>{
+  const key=q=>(q[3]||"").toLowerCase()||q[1].toLowerCase();
+  if(wasEdit){const i=data.pubs.findIndex(q=>q[0]===wasEdit[0]&&q[1]===wasEdit[1]);if(i<0){toast("لم أجد البحث الأصلي. ربما حُذف.","err");return false}data.pubs[i]=p}
+  else{if(data.pubs.some(q=>(doi&&(q[3]||"").toLowerCase()===doi.toLowerCase())||q[1].toLowerCase()===t.toLowerCase())){toast("هذا البحث موجود في الموقع مسبقاً.","err");return false}
+   data.pubs.unshift(p);
+   if(sc){data.scopusYears[y]=(+data.scopusYears[y]||0)+1;data.metrics.scopus.docs=(+data.metrics.scopus.docs||0)+1}}
+  data.pubs.sort((a,b)=>b[0]-a[0])});
+ if(ok){resetForm();if(wasEdit)show("pubs")}});
+function startEdit(i){const p=D.pubs[i];EDIT=p;show("add");$("fYear").value=p[0];$("fTitle").value=p[1];$("fJournal").value=p[2]||"";$("fDoi").value=p[3]||"";$("fPre").checked=!!p[4];touched=!!p[5];const a=areasOf(p);boxes().forEach(b=>b.checked=a.includes(b.value));$("addH").textContent="تعديل بحث";$("bSave").textContent="حفظ التعديل";$("bCancel").hidden=false;$("scWrap").hidden=true}
+
+/* list */
+function renderList(){
+ const q=$("pq").value.trim().toLowerCase();
+ const L=D.pubs.map((p,i)=>[p,i]).filter(([p])=>!q||(p[1]+" "+p[2]).toLowerCase().includes(q));
+ $("pubCount").textContent=`${D.pubs.length} بحثاً في الموقع${q?` · ${L.length} مطابقة للبحث`:""}`;
+ $("pubList").innerHTML=L.map(([p,i])=>`<div class="it"><span class="y">${esc(p[0])}</span><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2]||"")}</div><div>${p[4]?'<span class="tag pre">مسودة</span>':""}${areasOf(p).map(k=>`<span class="tag">${AN[k]}</span>`).join("")}${p[3]?`<span class="tag" dir="ltr">DOI</span>`:""}</div></div><div class="b"><button type="button" class="btn sm" data-e="${i}">تعديل</button><button type="button" class="btn sm red" data-d="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد نتائج.</p>'}
+$("pq").addEventListener("input",renderList);
+$("pubList").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.e)return startEdit(+b.dataset.e);
+ if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="تأكيد الحذف؟";setTimeout(()=>{b.classList.remove("sure");b.textContent="حذف"},4000);return}
+ const p=D.pubs[+b.dataset.d];
+ await commit("Remove publication: "+p[1].slice(0,60),data=>{const i=data.pubs.findIndex(q=>q[0]===p[0]&&q[1]===p[1]);if(i<0)return false;data.pubs.splice(i,1)})});
+
+/* reviews */
+function renderRev(){
+ const tot=D.reviews.reduce((a,r)=>a+(+r[1]||0),0);
+ $("revStat").innerHTML=`<div><b>${tot}</b><span>تحكيم موثّق</span></div><div><b>${D.reviews.length}</b><span>مجلة حكّمت لها</span></div>`;
+ $("revList").innerHTML=D.reviews.map((r,i)=>`<div class="rv"><span dir="ltr">${esc(r[0])}</span><input type="number" min="0" inputmode="numeric" value="${esc(r[1])}" data-r="${i}" aria-label="عدد التحكيمات: ${esc(r[0])}"></div>`).join("");
+ $("rList").innerHTML=D.reviews.map(r=>`<option value="${esc(r[0])}">`).join("")}
+const sortRev=d=>d.reviews.sort((a,b)=>b[1]-a[1]);
+$("bRev").addEventListener("click",async()=>{
+ const j=$("rJ").value.replace(/\s+/g," ").trim(),n=parseInt($("rN").value,10);
+ if(!j){toast("اكتب اسم المجلة.","err");return}
+ if(!(n>0)){toast("اكتب عدداً صحيحاً أكبر من صفر.","err");return}
+ const ok=await commit(`Add ${n} review${n>1?"s":""}: ${j}`,data=>{const r=data.reviews.find(x=>x[0].toLowerCase()===j.toLowerCase());if(r)r[1]=(+r[1]||0)+n;else data.reviews.push([j,n]);sortRev(data)});
+ if(ok){$("rJ").value="";$("rN").value=1}});
+$("bRevAll").addEventListener("click",()=>{
+ const v={};$("revList").querySelectorAll("input").forEach(i=>v[D.reviews[+i.dataset.r][0]]=Math.max(0,parseInt(i.value,10)||0));
+ commit("Update review counts",data=>{data.reviews.forEach(r=>{if(r[0] in v)r[1]=v[r[0]]});data.reviews=data.reviews.filter(r=>r[1]>0);sortRev(data)})});
+
+/* CV */
+$("bCv").addEventListener("click",async()=>{
+ const f=$("cvFile").files[0];
+ if(!f){toast("اختر ملف السيرة الذاتية أولاً.","err");return}
+ if(!/\.pdf$/i.test(f.name)&&f.type!=="application/pdf"){toast("يجب أن يكون الملف بصيغة PDF.","err");return}
+ if(f.size>40*1024*1024){toast("الملف كبير جداً. يجب أن يكون أصغر من 40 ميغابايت.","err");return}
+ if(!TOKEN){toast("أضف مفتاح GitHub أولاً من تبويب «الإعداد».","err");show("setup");return}
+ busy(true);
+ try{
+  let sha;try{sha=(await gh(`/contents/Ammar_Alsinai_CV.pdf?ref=${BR}`,{headers:{Accept:"application/vnd.github.object+json"}})).sha}catch(e){if(e.status!==404)throw e}
+  const content=b64(new Uint8Array(await f.arrayBuffer()));
+  await gh("/contents/Ammar_Alsinai_CV.pdf",{method:"PUT",body:JSON.stringify({message:"Update CV",content,sha,branch:BR})});
+  $("cvFile").value="";setConn(true);
+  toast("تم رفع السيرة الذاتية الجديدة ✓ تظهر في الموقع خلال دقيقة إلى ثلاث دقائق.","ok")
+ }catch(e){toast(errMsg(e),"err")}
+ finally{busy(false)}});
+
+/* metrics */
+const MF=[["scopus","سكوبس"],["wos","ويب أوف ساينس"],["rg","ريسيرش جيت"]],MK=[["docs","الأبحاث"],["cites","الاستشهادات"],["h","مؤشر h"]];
+function renderMet(){
+ const M=D.metrics;
+ $("metForm").innerHTML=MF.map(([s,n])=>`<div class="f"><label>${n}</label><div class="row">${MK.map(([k,l])=>`<div><label for="m_${s}_${k}" style="font-weight:500;font-size:13.5px;color:var(--mute)">${l}</label><input id="m_${s}_${k}" type="number" min="0" inputmode="numeric" dir="ltr" value="${esc((M[s]||{})[k]??"")}"></div>`).join("")}</div></div>`).join("")
+ +`<div class="row"><div class="f"><label for="m_ed">سجلات التحرير الموثّقة</label><input id="m_ed" type="number" min="0" dir="ltr" value="${esc(M.editorRecords??"")}"></div><div class="f"><label for="m_aw">أبحاث سكوبس قيد الفهرسة</label><input id="m_aw" type="number" min="0" dir="ltr" value="${esc(M.awaiting??0)}"></div><div class="f"><label for="m_up">شهر آخر تحديث للأرقام</label><input id="m_up" type="month" dir="ltr" value="${esc(M.updated||"")}"></div></div>`;
+ $("yForm").innerHTML=Object.keys(D.scopusYears).sort().map(y=>yField(y,D.scopusYears[y])).join("");sumYears()}
+const yField=(y,v)=>`<div class="f"><label for="y_${y}" dir="ltr" style="text-align:right">${esc(y)}</label><input id="y_${y}" data-y="${esc(y)}" type="number" min="0" dir="ltr" value="${esc(v)}"></div>`;
+function sumYears(){const s=[...$("yForm").querySelectorAll("input")].reduce((a,i)=>a+(parseInt(i.value,10)||0),0);$("ySum").textContent=`المجموع: ${s}. اترك الخانة فارغة لحذف السنة من الرسم البياني.`}
+$("yForm").addEventListener("input",sumYears);
+$("bYear").addEventListener("click",()=>{const ys=[...$("yForm").querySelectorAll("input")].map(i=>+i.dataset.y),n=ys.length?Math.max(...ys)+1:new Date().getFullYear();$("yForm").insertAdjacentHTML("beforeend",yField(String(n),0));$("y_"+n).focus();sumYears()});
+$("bMet").addEventListener("click",()=>{
+ const num=id=>{const v=$(id).value.trim();return v===""?null:Math.max(0,parseInt(v,10)||0)};
+ const m={};MF.forEach(([s])=>{m[s]={};MK.forEach(([k])=>m[s][k]=num(`m_${s}_${k}`))});
+ const ed=num("m_ed"),aw=num("m_aw")||0,up=$("m_up").value;
+ const ys={};$("yForm").querySelectorAll("input").forEach(i=>{const v=i.value.trim();if(v!=="")ys[i.dataset.y]=Math.max(0,parseInt(v,10)||0)});
+ commit("Update metrics",data=>{MF.forEach(([s])=>{data.metrics[s]=data.metrics[s]||{};MK.forEach(([k])=>{if(m[s][k]!==null)data.metrics[s][k]=m[s][k]})});if(ed!==null)data.metrics.editorRecords=ed;data.metrics.awaiting=aw;if(up)data.metrics.updated=up;data.scopusYears=ys})});
+
+/* setup */
+$("tokLink").href="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Website admin "+new Date().toISOString().slice(0,10),description:"Lets admin.html update "+REPO,target_name:OWNER,expires_in:"365",contents:"write"});
+$("bTok").addEventListener("click",async()=>{
+ const v=$("tok").value.trim();if(!v){toast("الصق المفتاح أولاً.","err");return}
+ TOKEN=v;busy(true);
+ try{await gh("");try{localStorage.setItem(KEY,v)}catch(e){}$("tok").value="";setConn(true);toast("تم حفظ المفتاح والاتصال بـ GitHub ✓ يمكنك الآن إضافة الأبحاث.","ok");show("add")}
+ catch(e){TOKEN="";setConn(false);toast(e.status===401?"المفتاح غير صحيح. انسخه مرة أخرى من GitHub.":errMsg(e),"err")}
+ finally{busy(false)}});
+$("bTokDel").addEventListener("click",()=>{TOKEN="";try{localStorage.removeItem(KEY)}catch(e){}setConn(false);toast("حُذف المفتاح من هذا الجهاز.","ok")});
+
+function renderAll(){
+ $("jList").innerHTML=[...new Set(D.pubs.map(p=>p[2]).filter(Boolean))].sort().map(j=>`<option value="${esc(j)}">`).join("");
+ renderList();renderRev();renderMet()}
+
+(async()=>{
+ resetForm();setConn(false);
+ try{let r;try{r=await load()}catch(e){if(e.status===401&&TOKEN){r=await load(true)}else throw e}
+  D=r.data;$("loading").hidden=true;renderAll();
+  const h=location.hash.slice(1);show(["add","pubs","rev","cv","met","setup"].includes(h)?h:(TOKEN?"add":"setup"))}
+ catch(e){$("loading").textContent="تعذّر تحميل بيانات الموقع من GitHub. حدّث الصفحة بعد قليل. ("+e.message+")"}
+})();
+}
+</script>
+</body>
+</html>
