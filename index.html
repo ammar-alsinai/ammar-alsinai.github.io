@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Ammar Alsinai</title>
+<meta name="claude:search" content="Personal academic home page of an applied mathematician, with a profile, research areas, a searchable publication list, editorial service and experience. Visitors can click a research area card to see its related papers in a pop-up list, filter publications by year, switch between English and Arabic and download the CV. It looks like a modern scholar's website with an animated network hero and coloured section bands. Also called a faculty page, researcher portfolio or academic CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a distinguished scholar's home page: confident, crafted, calm
+   IDEA a living control-systems diagram: the hero is the network itself, every band a colour field
+   PICTURE full-bleed animated multi-agent network (leaders span a hull, followers converge) behind the hero
+   COLOUR deep ocean #0a1c2a, teal #0e8a94, vermilion #ef5a43, indigo #3d4fc2, amber #e0a020; tinted bands between
+   TYPE Source Serif 4 display + Inter text; IBM Plex Sans Arabic for Arabic
+   LAYOUT hero: portrait+name left, metrics panel right over the network; colour bands below; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1c26,#e8eef3);--mute:light-dark(#566472,#9db0bf);--rule:light-dark(#dfe6ec,#22313d);--tint:light-dark(#e9f5f6,#0e1f27);--tint2:light-dark(#eef1fb,#11172a);--card:light-dark(#ffffff,#13212b);--deep:#0a1c2a;--teal:#0e8a94;--teal2:light-dark(#0b7480,#5fc6cf);--ver:#ef5a43;--ind:#3d4fc2;--amb:#e0a020;--link:light-dark(#0b6a75,#6fd0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"IBM Plex Sans Arabic",serif;letter-spacing:0;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(28px,3.5vw,44px)}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{margin:0;max-width:46ch;color:var(--mute)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(10,28,42,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Source Serif 4",serif;color:#fff;text-decoration:none;margin-inline-end:auto}
+[dir=rtl] .brand{font-family:"IBM Plex Sans Arabic",serif}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:4px 20px;flex-wrap:wrap}
+.links a{color:#b9cad6;text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{color:#fff;border-color:var(--ver)}
+.cvnav{color:#fff;text-decoration:none;font:600 14px Inter,"IBM Plex Sans Arabic",sans-serif;padding:8px 14px;min-height:38px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:999px}
+.cvnav:hover{background:rgba(255,255,255,.12)}
+#lang{background:var(--ver);border:0;color:#fff;border-radius:999px;font:600 14px Inter,"IBM Plex Sans Arabic",sans-serif;padding:8px 16px;min-height:38px;cursor:pointer}
+#lang:hover{filter:brightness(1.08)}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#14495a 0%,#0d2b3c 42%,var(--deep) 75%);color:#eaf2f6;overflow:hidden;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--teal),var(--ind) 40%,var(--ver) 75%,var(--amb));z-index:2}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,112px)}
+.id{display:flex;align-items:center;gap:clamp(18px,2.6vw,30px);margin-bottom:22px}
+.ring{flex:none;width:clamp(104px,13vw,168px);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,var(--teal),var(--ind),var(--ver),var(--amb),var(--teal))}
+.ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--deep)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:#fff}
+.role{font-size:clamp(18px,1.6vw,21px);color:#dbe8ef;margin:0 0 6px;font-weight:500}
+.aff{font-size:16px;color:#9fbacb;margin:0 0 24px}
+.aff b{color:#fff;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.tags li{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e3eef4}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,"IBM Plex Sans Arabic",sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.04);cursor:pointer}
+.btn.pri{background:var(--ver);border-color:var(--ver)}
+.btn:hover{background:rgba(255,255,255,.12)}.btn.pri:hover{filter:brightness(1.08);background:var(--ver)}
+:focus-visible{outline:3px solid #ffb4a6;outline-offset:2px}
+.panel{background:rgba(9,24,36,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
+.panel h3{font:600 14px Inter,"IBM Plex Sans Arabic",sans-serif;color:#9fbacb;letter-spacing:0;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border-radius:14px;padding:14px;background:rgba(255,255,255,.05)}
+.stat b{display:block;font:700 clamp(28px,2.8vw,38px)/1 "Source Serif 4",serif;color:#fff}
+.stat span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:#b5c8d4}
+.stat:nth-child(1) b{color:#7fe0e7}.stat:nth-child(2) b{color:#ffb19f}.stat:nth-child(3) b{color:#b7c0ff}.stat:nth-child(4) b{color:#8fe3b4}.stat:nth-child(5) b{color:#f7a8d0}.stat:nth-child(6) b{color:#ffd47a}
+.spark{margin-top:18px}
+.spark .cap{display:flex;justify-content:space-between;font-size:13px;color:#9fbacb;margin-bottom:8px}
+.sbars{display:flex;align-items:end;gap:6px;height:64px}
+.sbars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#5fd0d8,#0e8a94)}
+.sbars i.now{background:linear-gradient(#ff9b85,#ef5a43)}
+.yrs{display:flex;gap:6px;font-size:12.5px;color:#8aa5b6;margin-top:4px}.yrs span{flex:1;text-align:center}
+.src{font-size:13px;color:#8aa5b6;margin:12px 0 0}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px) clamp(28px,5vw,72px);align-items:center}
+.bio p{margin:0 0 16px;max-width:68ch;font-size:17px}
+.bio p:first-of-type{font-size:clamp(19px,1.7vw,22px);line-height:1.55;color:var(--ink);font-family:"Source Serif 4",serif}
+[dir=rtl] .bio p:first-of-type{font-family:"IBM Plex Sans Arabic",serif}
+.side{display:grid;gap:18px;align-self:start}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px -24px rgba(10,28,42,.6)}
+.facts{grid-column:1/-1;background:var(--tint);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.facts .met{margin-top:0}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px 18px}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0;font-size:15px;font-weight:500}
+.met{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+.met th{font-weight:500;color:var(--mute);text-align:end;padding:6px 0 6px 10px;border-bottom:1px solid var(--rule)}
+.met td{text-align:end;padding:9px 0 9px 10px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule);font-weight:600}
+.met td:first-child,.met th:first-child{text-align:start;padding-inline-start:0;font-weight:500}
+/* research */
+.research{background:var(--tint)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.area{--c:var(--teal);position:relative;border-radius:20px;padding:26px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden}
+.area .g{width:64px;height:64px;border-radius:18px;background:var(--c);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 8px 20px -10px var(--c)}
+.area .g svg{width:40px;height:30px}
+.area h3{font-size:22px;margin-bottom:8px}
+.area p{margin:0;color:var(--mute);font-size:15.5px}
+.area{display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.area:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px color-mix(in srgb,var(--c) 80%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.area:has(.open:focus-visible){outline:3px solid var(--c);outline-offset:3px}
+.area .open{all:unset;cursor:pointer}
+.area .open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.area p{margin-bottom:18px}
+.area .cnt{margin-top:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 14%,transparent);transition:background .2s,color .2s}
+.area:hover .cnt{background:var(--c);color:#fff}
+#ap{--c:var(--teal);width:min(880px,calc(100% - 24px));max-height:min(88vh,920px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden}
+#ap[open]{display:flex;flex-direction:column;animation:apin .22s ease-out}
+#ap::backdrop{background:rgba(10,28,42,.62);backdrop-filter:blur(3px)}
+@keyframes apin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+html:has(#ap[open]){overflow:hidden}
+.apw{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.aph{display:flex;align-items:center;gap:16px;padding:20px 22px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 28%,transparent)}
+.aph .apt{flex:1}
+.aph h3{font-size:clamp(20px,2.4vw,26px)}
+.aph p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.aph .g{flex:none;width:56px;height:56px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+.aph .g svg{width:36px;height:26px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.x:hover{background:var(--tint)}
+.apl{list-style:none;margin:0;padding:4px 22px 18px;overflow:auto;flex:1 1 auto;min-height:0}
+.apl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.apl li:last-child{border-bottom:0}
+.apl .yr{font:700 16px/1.45 "Source Serif 4",serif;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.apl .t{font-weight:600;line-height:1.45}
+.apl .j{color:var(--mute);font-size:14px;font-style:italic;margin-top:2px}
+.apl .tag{font-size:12px;font-style:normal;font-weight:600;color:#fff;background:var(--amb);border-radius:999px;padding:1px 8px;margin-inline-start:8px}
+.apl a.doi{font-size:13.5px;font-weight:600;white-space:nowrap;align-self:start;text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--tint)}
+.apl a.doi:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+@media(max-width:640px){.apl{padding-inline:16px}.apl li{grid-template-columns:44px minmax(0,1fr)}.apl a.doi{grid-column:2;justify-self:start}.aph{padding:16px}.aph .g{display:none}}
+@media(prefers-reduced-motion:reduce){.area,.area .cnt{transition:none}.area:hover{transform:none}#ap[open]{animation:none}}
+.skills{margin-top:36px}
+.skills h3{font:600 15px Inter,"IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-bottom:12px;letter-spacing:0}
+.skills ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.skills li{font-size:14px;padding:6px 13px;border-radius:999px;background:var(--card);border:1px solid var(--rule)}
+/* publications */
+.pubtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:28px}
+.pubtop h2{font-size:clamp(32px,4vw,48px);margin-bottom:10px}
+.pubtop p{margin:0;color:var(--mute)}
+.ychart{background:var(--tint2);border-radius:20px;padding:20px 22px 14px}
+.ychart .bars{display:flex;align-items:end;gap:10px;height:150px}
+.ychart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}
+.ychart .col b{font-size:14px;font-variant-numeric:tabular-nums}
+.ychart .col i{display:block;width:100%;max-width:54px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--ind),color-mix(in srgb,var(--ind) 65%,var(--teal)))}
+.ychart .col.now i{background:linear-gradient(var(--ver),#f08a3e)}
+.ysrc{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.ychart .lab{display:flex;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}.ychart .lab span{flex:1;text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;position:sticky;top:62px;z-index:3;background:var(--bg);padding:10px 0}
+#q{flex:1 1 280px;font:16px Inter,"IBM Plex Sans Arabic",sans-serif;padding:10px 16px;min-height:46px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink)}
+#q:focus{border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#count{font-size:14px;color:var(--mute);margin:6px 0 0}
+.yg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);margin-top:22px}
+.yg .y{font:700 34px/1 "Source Serif 4",serif;color:var(--teal2);padding-top:18px;position:sticky;top:140px;align-self:start}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.pub .t{font-weight:600;line-height:1.45;font-size:16px}
+.pub .j{color:var(--mute);font-size:14.5px;font-style:italic;margin-top:2px}
+.pub .tag{font-size:12px;font-style:normal;font-weight:600;color:#fff;background:var(--amb);border-radius:999px;padding:1px 8px;margin-inline-start:8px}
+.pub a.doi{font-size:13.5px;font-weight:600;white-space:nowrap;align-self:start;text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--tint)}
+.pub a.doi:hover{background:color-mix(in srgb,var(--teal) 22%,transparent)}
+.empty{padding:28px 0;color:var(--mute)}
+/* service */
+.service{background:linear-gradient(160deg,#0b3c46 0%,#0a2b3a 60%,#0d2236 100%);color:#e6f1f4}
+.service .head h2{color:#fff}.service .head p{color:#a9c6cf}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.big div{border-radius:18px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.big b{display:block;font:700 clamp(36px,4.4vw,56px)/1 "Source Serif 4",serif}
+.big div:nth-child(1) b{color:#7fe0e7}.big div:nth-child(2) b{color:#ffb19f}.big div:nth-child(3) b{color:#ffd47a}
+.big span{font-size:14.5px;color:#b8d0d7}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.svc h3{font-size:24px;color:#fff;margin-bottom:16px}
+.ed{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ed li{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ed b{display:block;font-weight:600;color:#fff}
+.ed span{color:#a9c6cf;font-size:14.5px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;font-size:14px;color:#d6e6eb}
+.row .bar{height:14px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0e8a94,#5fd0d8)}
+.row:first-child .bar i{background:linear-gradient(90deg,#ef5a43,#ffa08a)}
+.row .n{text-align:end;font-variant-numeric:tabular-nums;font-weight:600;color:#fff}
+.rsrc{font-size:13px;color:#8fb0ba;margin:12px 0 0}
+/* cv */
+.cv{background:var(--tint2)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.cols h3{font-size:26px;margin-bottom:20px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl li{position:relative;padding:16px 18px 16px 20px;border-radius:14px;background:var(--card);border:1px solid var(--rule)}
+.tl li::before{content:"";position:absolute;inset-inline-start:-1px;top:16px;bottom:16px;width:4px;border-radius:4px;background:var(--c,var(--ind))}
+.tl .d{font-size:13px;font-weight:600;color:var(--teal2);white-space:nowrap}
+.tl b{display:block;font-weight:600;font-size:16.5px}
+.tl span{font-size:15px;color:var(--mute)}
+/* contact */
+footer{background:radial-gradient(90% 120% at 10% 0%,#163d52 0%,var(--deep) 60%);color:#e6f1f4}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+footer h2{color:#fff;font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+footer p{color:#b5cad6;margin:0 0 18px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mail code{font:600 18px Inter,sans-serif;color:#fff;overflow-wrap:anywhere;flex:1 1 220px}
+#copied{font-size:13.5px;color:#8fe3b4;min-height:1.4em}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prof a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:500}
+.prof a small{color:#8fb0ba;font-size:12.5px;white-space:nowrap}
+.prof a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.copy{grid-column:1/-1;font-size:13.5px;color:#7f9aab;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);margin:24px 0 0}
+@media(max-width:980px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.facts,.hero .wrap,.about .wrap,.svc,footer .wrap,.pubtop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.areas,.cols,.prof,.big{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(3,minmax(0,1fr))}.big div{padding:14px}.big span{font-size:13px}.yg{grid-template-columns:minmax(0,1fr);gap:0}.yg .y{position:static;padding:16px 0 4px}.pub{grid-template-columns:minmax(0,1fr)}.pub a.doi{justify-self:start}.row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em;font-size:13.5px}.links{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.tools{top:100px}.id{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){#net{opacity:.5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 18L13 4L22 18Z" fill="none" stroke="#ef5a43" stroke-width="2"/><circle cx="4" cy="18" r="3" fill="#ef5a43"/><circle cx="13" cy="4" r="3" fill="#ef5a43"/><circle cx="22" cy="18" r="3" fill="#ef5a43"/><circle cx="13" cy="13" r="2.6" fill="#7fe0e7"/></svg><span data-i="brand">Dr. Ammar Alsinai</span></a>
+  <div class="links">
+    <a href="#about" data-i="nAbout">About</a><a href="#research" data-i="nResearch">Research</a><a href="#publications" data-i="nPubs">Publications</a><a href="#service" data-i="nService">Service</a><a href="#cv" data-i="nCv">Experience</a><a href="#contact" data-i="nContact">Contact</a>
+  </div>
+  <a class="cvnav cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener"><span data-i="bCvN">CV</span> ↓</a>
+  <button id="lang" type="button" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg id="net" aria-hidden="true"></svg>
+  <div class="wrap band" style="padding-inline:max(5vw,16px)">
+    <div>
+      <div class="id"><div class="ring"><img src="photo.jpg" alt="Portrait of Dr. Ammar Alsinai" width="168" height="168"></div><h1 data-i="name">Dr. Ammar Alsinai</h1></div>
+      <p class="role" data-i="role">Assistant Professor of Applied Mathematics</p>
+      <p class="aff" data-i="aff">Department of Computer Science, <b>Onaizah Colleges</b>, Unaizah, Qassim, Saudi Arabia</p>
+      <ul class="tags" id="htags"></ul>
+      <div class="btns">
+        <a class="btn pri" href="#publications" data-i="bPubs">Publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en">Google Scholar</a>
+        <a class="btn cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-i="bCv">Download CV</span></a>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3 data-i="pTitle">Research at a glance</h3>
+      <div class="stats">
+        <div class="stat"><b>77</b><span data-i="fDocs">Scopus documents</span></div>
+        <div class="stat"><b>615</b><span data-i="fCites">Scopus citations</span></div>
+        <div class="stat"><b>15</b><span data-i="fH">Scopus h‑index</span></div>
+        <div class="stat"><b>868</b><span data-i="fRgC">ResearchGate citations</span></div>
+        <div class="stat"><b>18</b><span data-i="fRgH">ResearchGate h‑index</span></div>
+        <div class="stat"><b>204</b><span data-i="fRev">verified peer reviews</span></div>
+      </div>
+      <div class="spark"><div class="cap"><span data-i="pYear">Scopus papers per year</span><span id="ptot"></span></div><div dir="ltr"><div class="sbars" id="sbars"></div><div class="yrs" id="syrs"></div></div></div>
+      <p class="src" data-i="src">Scopus, ResearchGate and Web of Science, November 2026.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div class="bio">
+    <div class="head"><h2 data-i="hAbout">About</h2></div>
+    <p data-i="bio1"></p><p data-i="bio2"></p><p data-i="bio3"></p>
+  </div>
+  <img class="portrait" src="portrait.jpg" alt="Dr. Ammar Alsinai in his library" width="576" height="575">
+  <aside class="facts">
+   <div>
+    <dl>
+      <dt data-i="kPos">Position</dt><dd data-i="vPos">Assistant Professor, Onaizah Colleges (since 2024)</dd>
+      <dt data-i="kPhd">Ph.D.</dt><dd data-i="vPhd">Mathematics, University of Mysore, 2022</dd>
+      <dt data-i="kEd">Editor</dt><dd data-i="vEd">Journal of Mathematics (Wiley), PLOS ONE</dd>
+      <dt data-i="kLang">Languages</dt><dd data-i="vLang">Arabic, English, Hindi</dd>
+      <dt>ORCID</dt><dd><a href="https://orcid.org/0000-0002-5221-0574">0000-0002-5221-0574</a></dd>
+      <dt>WoS ResearcherID</dt><dd><a href="https://www.webofscience.com/wos/author/record/AAK-1025-2021">AAK-1025-2021</a></dd>
+      <dt>Scopus ID</dt><dd><a href="http://www.scopus.com/inward/authorDetails.url?authorID=57222957516">57222957516</a></dd>
+    </dl></div>
+    <div><table class="met">
+      <thead><tr><th></th><th data-i="mPubs">Papers</th><th data-i="mCit">Citations</th><th>h</th></tr></thead>
+      <tbody><tr><td>Scopus</td><td>77</td><td>615</td><td>15</td></tr>
+      <tr><td data-i="mWos">WoS Core Collection</td><td>62</td><td>408</td><td>12</td></tr>
+      <tr><td>ResearchGate</td><td>100</td><td>868</td><td>18</td></tr></tbody>
+    </table></div>
+  </aside>
+</div></section>
+
+<section class="band research" id="research"><div class="wrap">
+  <div class="head"><h2 data-i="hResearch">Research areas</h2><p data-i="rIntro">Six connected lines of work, from pure graph theory to secure control of real networks. Select an area to see its papers.</p></div>
+  <div class="areas" id="areas"></div>
+  <div class="skills"><h3 data-i="hSkills">Methods and expertise</h3><ul id="skills"></ul></div>
+  <dialog id="ap" aria-labelledby="apt"></dialog>
+</div></section>
+
+<section class="band" id="publications"><div class="wrap">
+  <div class="pubtop">
+    <div><h2 data-i="hPubs">Publications</h2><p data-i="pIntro">Journal articles and preprints listed on ORCID, newest first. Search by keyword or filter by year.</p></div>
+    <div class="ychart" dir="ltr"><div class="bars" id="ybars"></div><div class="lab" id="ylab"></div><p class="ysrc" data-i="ySrc">Scopus papers per year, including 2 papers awaiting indexing</p></div>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" aria-label="Search publications" placeholder="Search titles and journals">
+    <div class="chips" id="chips"></div>
+  </div>
+  <p id="count"></p>
+  <div id="list"></div>
+  <div id="morebox" style="margin-top:28px;display:flex;justify-content:center"></div>
+</div></section>
+
+<section class="band service" id="service"><div class="wrap">
+  <div class="head"><h2 data-i="hService">Editorial service</h2><p data-i="sIntro">Editor and reviewer for international journals in mathematics, chemistry and engineering.</p></div>
+  <div class="big">
+    <div><b>204</b><span data-i="rRev">verified reviews</span></div>
+    <div><b>47</b><span data-i="rEdr">verified editor records</span></div>
+    <div><b>64</b><span data-i="rJ">journals reviewed for</span></div>
+  </div>
+  <div class="svc">
+    <div>
+      <h3 data-i="hEdRoles">Editorial roles</h3>
+      <ul class="ed">
+        <li><b>Journal of Mathematics (Wiley)</b><span data-i="sAE">Academic Editor</span></li>
+        <li><b>PLOS ONE</b><span data-i="sAE2">Academic Editor</span></li>
+        <li><b>International Journal of Advancements in Mathematics</b><span data-i="sEB">Editorial Board Member</span></li>
+        <li><b>Journal of Mathematical Analysis and Modeling</b><span data-i="sEB2">Editorial Board Member</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i="hReview">Reviews by journal</h3>
+      <div class="rows" id="rows"></div>
+      <div id="revmore" style="margin-top:16px"></div>
+      <p class="rsrc" data-i="rSrc">Verified on Web of Science.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cv" id="cv"><div class="wrap cols">
+  <div>
+    <h3 data-i="hExp">Experience</h3>
+    <ul class="tl">
+      <li style="--c:var(--ver)"><span class="d">2024 –</span><b data-i="e1">Assistant Professor</b><span data-i="e1b">Department of Computer Science, Onaizah Colleges, Saudi Arabia</span></li>
+      <li style="--c:var(--teal)"><span class="d">2022 – 2023</span><b data-i="e2">Postdoctoral Researcher</b><span data-i="e2b">Department of Mathematics, Kuvempu University, Shimoga, India</span></li>
+      <li style="--c:var(--ind)"><span class="d">2023 – 2024</span><b data-i="e4">Lecturer / Visiting Assistant Professor</b><span data-i="e4b">University of Lahore, Sargodha Campus, Pakistan. Co-supervised 8+ Master's theses</span></li>
+      <li style="--c:#2f8f5b"><span class="d">2012 – 2016</span><b data-i="e5">Lecturer in Mathematics</b><span data-i="e5b">National University, Yemen</span></li>
+      <li style="--c:#b8326e"><span class="d">2009 – 2011</span><b data-i="e6">Teacher of Mathematics and Physics</b><span data-i="e6b">Al-Maqdad Secondary School, Ibb, Yemen</span></li>
+      <li style="--c:var(--amb)"><span class="d" data-i="aw">Awards</span><b data-i="e7">Best Mathematics Teacher Award, 2022</b><span data-i="e7b">Yemeni Government scholarships (ICCR India) for M.Sc. and Ph.D. studies in India</span></li>
+    </ul>
+  </div>
+  <div>
+    <h3 data-i="hEdu">Education</h3>
+    <ul class="tl">
+      <li><span class="d">2022 – 2025</span><b data-i="d1">Ph.D. Applied Mathematics</b><span>C. V. Raman Global University, India</span></li>
+      <li><span class="d">2019 – 2022</span><b data-i="d2">Ph.D. Mathematics</b><span data-i="d2b">University of Mysore, India. Advisors: Anwar Alwardi, N. D. Soner</span></li>
+      <li><span class="d">2016 – 2018</span><b data-i="d3">M.Sc. Mathematics</b><span data-i="d3b">Savitribai Phule Pune University, India</span></li>
+      <li><span class="d">2015</span><b data-i="d4">Postgraduate Diploma in Educational Planning and Supervision</b><span data-i="d4b">Ibb University, Yemen</span></li>
+      <li><span class="d">2010</span><b data-i="d5">B.Sc. Computer Science</b><span data-i="d5b">Ibb University, Yemen</span></li>
+      <li><span class="d">2008</span><b data-i="d6">B.Sc. Mathematics (Faculty of Education)</b><span data-i="d6b">Ibb University, Yemen</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <h2 data-i="hContact">Get in touch</h2>
+    <p data-i="cText">For collaboration, supervision or editorial matters, write to me by email.</p>
+    <div class="mail"><code id="em">aliiammar1985@gmail.com</code><button class="btn pri" id="copy" type="button" data-i="bCopy">Copy</button></div>
+    <div id="copied" aria-live="polite"></div>
+    <p><a href="mailto:aliiammar1985@gmail.com" style="color:#7fe0e7" data-i="bMail">Open in mail app</a></p>
+    <a class="btn pri cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener" style="margin-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-i="bCv2">Download full CV (PDF)</span></a>
+    <div id="cvmsg" aria-live="polite" style="font-size:13.5px;color:#8fe3b4;min-height:1.4em;margin-top:8px"></div>
+  </div>
+  <div>
+    <h2 data-i="hProfiles">Profiles</h2>
+    <div class="prof" id="prof"></div>
+  </div>
+  <p class="copy">© 2026 Ammar Alsinai</p>
+</div></footer>
+
+<script>
+{
+const T={ar:{brand:"د. عمار الصناعي",nAbout:"نبذة",nResearch:"الأبحاث",nPubs:"المنشورات",nService:"الخدمة العلمية",nCv:"الخبرات",nContact:"تواصل",name:"د. عمار الصناعي",role:"أستاذ مساعد في الرياضيات التطبيقية",aff:"قسم علوم الحاسب، <b>كليات عنيزة</b>، عنيزة، القصيم، المملكة العربية السعودية",fDocs:"بحث في سكوبس",fCites:"استشهاد في سكوبس",fH:"مؤشر h",fRev:"تحكيم علمي موثّق",src:"أرقام سكوبس وويب أوف ساينس، نوفمبر 2026.",bPubs:"المنشورات",bScholar:"Google Scholar",cap:"التحكم الاحتوائي: الوكلاء التابعون يتقاربون داخل المنطقة التي يحددها القادة.",hAbout:"نبذة عني",bio1:"أعمل في الرياضيات التطبيقية عند التقاء نظرية المخططات والتفاضل والتكامل الكسري ونظرية التحكم. حصلت على الدكتوراه في الرياضيات من جامعة ميسور بالهند، وأتممت زمالة ما بعد الدكتوراه في جامعة كوفيمبو، ودكتوراه ثانية في الرياضيات التطبيقية من جامعة سي. في. رامان العالمية.",bio2:"تركز أبحاثي الحديثة على تصميم متحكمات مرنة للأنظمة متعددة الوكلاء ذات الرتبة الكسرية، مثل شبكات الطائرات المسيّرة والمركبات والشبكات الكهربائية الذكية، التي يجب أن تصل إلى الإجماع أو الاحتواء رغم التأخير الزمني والأعطال والهجمات السيبرانية. وفي أعمال سابقة طوّرت مؤشرات طوبولوجية وكثيرات حدود للمخططات لدراسة البنى الكيميائية والنانوية، ونماذج رياضية لأوبئة مثل كوفيد-19 وحمى الضنك والتهاب الكبد B.",bio3:"نشرت أكثر من 78 بحثاً في مجلات مفهرسة في سكوبس وSCIE. أعمل محرراً أكاديمياً في مجلة Journal of Mathematics (وايلي) ومجلة PLOS ONE، وتوليت أكثر من 72 مخطوطة، ومحكّماً لأكثر من 50 مجلة دولية. وفي التدريس أسعى لتزويد الطلاب بالأدوات التي توصلهم إلى أهدافهم، وغرس حب التعلم وروح العمل الجماعي.",kPos:"الوظيفة",vPos:"أستاذ مساعد، كليات عنيزة (منذ 2025)",kPhd:"الدكتوراه",vPhd:"الرياضيات، جامعة ميسور، 2022",kEd:"محرر",vEd:"Journal of Mathematics (وايلي)، PLOS ONE",kLang:"اللغات",vLang:"العربية، الإنجليزية",hResearch:"مجالات البحث",hPubs:"المنشورات",phSearch:"ابحث في العناوين والمجلات",hService:"العمل التحريري",sAE:"محرر أكاديمي · 46 سجل تحريري موثّق",mPubs:"الأبحاث",mCit:"الاستشهادات",mWos:"ويب أوف ساينس",sAE2:"محرر أكاديمي",sEB:"عضو هيئة التحرير",sEB2:"عضو هيئة التحرير",hReview:"التحكيم العلمي",rRev:"تحكيم موثّق",rSrc:"موثّقة في ويب أوف ساينس. الأشرطة تبيّن عدد التحكيمات لأعلى تسع مجلات.",rJ:"مجلة حكّمت لها",rEdr:"سجل تحريري موثّق",rHandled:"مخطوطة توليتها كمحرر",hExp:"الخبرات",e1:"أستاذ مساعد",e1b:"قسم علوم الحاسب، كليات عنيزة، السعودية",e2:"باحث ما بعد الدكتوراه",e2b:"قسم الرياضيات، جامعة كوفيمبو، شيموغا، الهند",hEdu:"التعليم",d1:"دكتوراه في الرياضيات التطبيقية",d2:"دكتوراه في الرياضيات",d2b:"جامعة ميسور، الهند",d3:"ماجستير في الرياضيات",d3b:"جامعة سافيتريباي فولي بونه، الهند",d4:"ماجستير في الإدارة والتخطيط الاستراتيجي",d4b:"جامعة إب، اليمن",d5:"بكالوريوس علوم الحاسوب",d5b:"جامعة إب، اليمن",d6:"بكالوريوس الرياضيات (كلية التربية)",d6b:"جامعة إب، اليمن",hContact:"تواصل معي",cText:"للتعاون البحثي أو الإشراف أو الشؤون التحريرية، راسلني عبر البريد الإلكتروني.",bCopy:"نسخ",bMail:"فتح في تطبيق البريد",hProfiles:"الملفات العلمية",all:"الكل",shown:"منشور معروض",none:"لا توجد نتائج مطابقة.",pre:"مسودة",copied:"تم نسخ البريد."},
+en:{all:"All",shown:"publications shown",none:"No publications match.",pre:"Preprint",copied:"Email copied."}};
+
+const AREAS=[
+ {k:"mas",en:["Multi-agent systems & control","Consensus, containment and formation control of networked agents: UAVs, vehicle platoons and smart grids."],ar:["الأنظمة متعددة الوكلاء والتحكم","الإجماع والاحتواء والتشكيل في الشبكات: الطائرات المسيّرة وقوافل المركبات والشبكات الذكية."]},
+ {k:"frac",en:["Fractional calculus","Caputo, Riemann–Liouville and Hilfer operators; existence, stability and controllability of fractional systems."],ar:["التفاضل والتكامل الكسري","مؤثرات كابوتو وريمان-ليوفيل وهيلفر؛ الوجود والاستقرار وقابلية التحكم للأنظمة الكسرية."]},
+ {k:"sec",en:["Resilient & secure control","Event-triggered and fault-tolerant designs under DoS, false-data-injection and Byzantine attacks."],ar:["التحكم المرن والآمن","تصاميم مقادة بالأحداث ومتحملة للأعطال في وجه هجمات حجب الخدمة وحقن البيانات الزائفة."]},
+ {k:"graph",en:["Graph theory & chemical graphs","Domination, topological indices, M-polynomials and graph entropy of molecules and nanostructures."],ar:["نظرية المخططات والمخططات الكيميائية","الهيمنة والمؤشرات الطوبولوجية وكثيرات الحدود والإنتروبيا للجزيئات والبنى النانوية."]},
+ {k:"de",en:["Differential & functional equations","Stochastic, delay and impulsive equations; Ulam–Hyers stability of functional equations."],ar:["المعادلات التفاضلية والدالية","المعادلات العشوائية والمتأخرة والنبضية؛ استقرار أولام-هايرز للمعادلات الدالية."]},
+ {k:"model",en:["Mathematical modelling","Epidemic models (COVID-19, dengue, HBV), gene regulation and nanofluid flow."],ar:["النمذجة الرياضية","نماذج الأوبئة (كوفيد-19، الضنك، التهاب الكبد B)، تنظيم الجينات وتدفق الموائع النانوية."]}];
+const GLY={mas:'<circle cx="8" cy="30" r="5"/><circle cx="48" cy="30" r="5"/><circle cx="28" cy="8" r="5"/><circle cx="28" cy="24" r="3.5" class="f"/><path d="M8 30L28 8L48 30Z" fill="none"/>',frac:'<path d="M4 34C14 34 16 8 28 8S42 30 52 20" fill="none"/><path d="M4 34C16 30 22 18 28 16S44 24 52 26" fill="none" class="d"/>',sec:'<path d="M28 4L48 11V22C48 31 38 36 28 38C18 36 8 31 8 22V11Z" fill="none"/><path d="M19 21l6 6 12-12" fill="none" class="a"/>',graph:'<path d="M14 8h28l10 14-10 14H14L4 22Z" fill="none"/><circle cx="14" cy="8" r="3.5"/><circle cx="42" cy="8" r="3.5"/><circle cx="52" cy="22" r="3.5"/><circle cx="42" cy="36" r="3.5"/><circle cx="14" cy="36" r="3.5"/><circle cx="4" cy="22" r="3.5"/>',de:'<path d="M2 20q6-14 12 0t12 0 12 0 12 0" fill="none"/><path d="M2 32h52" fill="none" class="d"/>',model:'<path d="M4 36C14 36 18 6 28 6S42 36 52 36" fill="none"/><path d="M4 8C18 8 22 30 52 34" fill="none" class="a"/>'};
+
+const PUBS=[
+[2026,"Deterministic and stochastic containment control for fractional-order multi-agent systems with mixed time delays and Markovian switching topologies","Research in Mathematics","10.1080/27684830.2026.2704390"],
+[2026,"Theory and chemical applications of the ψk-index of graphs","ChemRxiv","10.26434/chemrxiv.15012289/v1",1],
+[2026,"Fuzzy distributed observer-based containment control for nonlinear fractional-order multi-agent systems with mixed time-varying delays and cyber attack resilience","Cybernetics and Systems","10.1080/01969722.2025.2548525"],
+[2026,"Communication-efficient fault-tolerant control for fractional-order multi-agent systems through LMI-based event-triggering","Measurement and Control","10.1177/00202940261487041"],
+[2026,"A fixed-time fault-tolerant tracking control for fractional-order UAV networks using adaptive fuzzy neural and event-triggered mechanisms","Scientific Reports","10.1038/s41598-026-65044-z"],
+[2026,"Resilient event-triggered consensus control of discrete-time fractional-order multi-agent systems under hybrid cyber attacks","International Journal of Dynamics and Control","10.1007/s40435-026-02243-6"],
+[2026,"Distributed containment control for Caputo fractional-order multi-agent systems under stochastic communication uncertainties and intermittent DoS attacks","Fractal and Fractional","10.3390/fractalfract10080508"],
+[2026,"A control theoretical approach to gene regulation reveals quantitative constraints for dynamic homeostasis in stochastic gene expression","BBA – Molecular Basis of Disease","10.1016/j.bbadis.2026.168219"],
+[2026,"Finite-time adaptive super-twisting sliding mode control of nonlinear off-road electric vehicles with terrain-induced disturbances","Results in Engineering","10.1016/j.rineng.2026.109906"],
+[2026,"An event-based resilient consensus algorithm for secure and low-carbon operation of cyber-physical smart grids","Scientific Reports","10.1038/s41598-026-55442-8"],
+[2026,"Approximate controllability of fractional stochastic differential equations with Hilfer derivative: insights from multivalued maps and fixed-point method","Fixed Point Theory and Algorithms for Sciences and Engineering","10.1186/s13663-026-00825-9"],
+[2026,"Consensus control of fractional-order singular MAS via adaptive pinning under switching topologies","Int. J. of Optimization and Control: Theories & Applications","10.36922/IJOCTA025280123"],
+[2026,"Distributed optimization for transactive energy management in interconnected multi-microgrid systems","Scientific Reports","10.1038/s41598-026-77644-w"],
+[2026,"Exploring boundedness and oscillatory behaviour in impulsive stochastic fractional differential equations: theoretical insights and practical applications","Journal of Interdisciplinary Mathematics","10.47974/JIM-2461"],
+[2026,"Robust adaptive control for delayed fractional-order multi-agent systems with unmodeled cyber-physical attacks","Journal of Applied and Computational Mechanics","10.22055/JACM.2026.48703.5437"],
+[2025,"Robust bipartite containment control of multi-agent systems under stochastic disturbances and false data injection attacks via zero-sum game strategy","Journal of Applied and Computational Mechanics",""],
+[2025,"Oblique stagnation point flow of Maxwell trihybrid nano-material over a stretching cylinder","Journal article",""],
+[2025,"Advancements in analyzing Ulam stability for novel implicit functional equations using inverse Z-transform techniques","Journal of Mathematical Sciences","10.1007/s10958-025-07950-7"],
+[2025,"Bipartite containment control of nonlinear fractional-order multi-agent robotic systems with mixed delays under hostile disturbances","Int. J. of Applied and Computational Mathematics","10.1007/s40819-025-01992-w"],
+[2025,"Optimising consensus efficiency in autonomous vehicle platoons through nonlinear distributed control","Journal of Control and Decision","10.1080/23307706.2025.2532020"],
+[2025,"Graph entropy for adjacently and non-adjacently configured pentagonal structure of carbon nanocones","Current Nanomaterials","10.2174/0124054615278272231128072351"],
+[2025,"Robust resilient base containment control of fractional order multiagent systems with disturbance and time delays","Mathematical Methods in the Applied Sciences","10.1002/mma.10758"],
+[2025,"Exploring the zero-divisor graph over commutative ring: topological examine of algebraic structure","Journal of Applied Mathematics and Computing","10.1007/s12190-024-02260-8"],
+[2025,"Dynamic nonlinear control strategies for resilient heterogeneous vehicle platooning and handling Byzantine attacks in communication networks","Heliyon","10.1016/j.heliyon.2024.e41574"],
+[2025,"Selection of an optimal warehouses using global regular domination in graphs","Int. J. of Mathematics and Mathematical Sciences","10.1155/ijmm/2174609"],
+[2025,"Formation tracking of nonlinear multi-agent systems via Laplacian-free adaptive edge-based control","Int. J. of Networked and Distributed Computing","10.1007/s44227-025-00075-y"],
+[2025,"Higher-order sliding mode observer and fractional-order sliding mode control for precise wildfire tracking in heterogeneous multi-agent systems","Systems Science & Control Engineering","10.1080/21642583.2025.2460440"],
+[2025,"Modeling oil production management with fractional-order dynamics and complexity analysis","Multiscale and Multidisciplinary Modeling, Experiments and Design","10.1007/s41939-025-00850-y"],
+[2025,"Neighbourhood sum-based structural analysis for sodalite system","Current Organic Synthesis","10.2174/0115701794320235240926054912"],
+[2025,"Observer-based event-triggered control for quasi-containment in fractional-order multi-agent systems under DoS attacks","Neural Processing Letters","10.1007/s11063-025-11789-z"],
+[2025,"Optimal strategies for managing Hepatitis B Virus (HBV) infection: a comprehensive approach through education, vaccination, and therapy","Scientific Reports","10.1038/s41598-025-20298-x"],
+[2024,"Distributed delay control strategy for leader-following cyber secure consensus in Riemann–Liouville fractional-order delayed multi-agent systems under denial-of-service attacks","Partial Differential Equations in Applied Mathematics","10.1016/j.padiff.2024.100871"],
+[2024,"Fuzzy adaptive approaches for robust containment control in nonlinear multi-agent systems under false data injection attacks","Fractal and Fractional","10.3390/fractalfract8090506"],
+[2024,"On certain degree based and bond-additive topological indices of dodeca-benzo-circumcorenene","Combinatorial Chemistry & High Throughput Screening","10.2174/0113862073274943231211110011"],
+[2024,"Curcumin-conjugated PAMAM dendrimers of two generations: comparative analysis of physiochemical properties using Adriatic topological indices","ACS Omega","10.1021/acsomega.4c00686"],
+[2024,"Computation of Wiener polynomial and index of line subdivision friendship and line subdivision bifriendship graphs using MATLAB program","Proyecciones (Antofagasta)","10.22199/issn.0717-6279-5584"],
+[2024,"Dynamics and analysis of dengue epidemics: a fractional order SIR model with next-generation matrix methodology","Research Square","10.21203/rs.3.rs-3744826/v2",1],
+[2024,"Computation of structural descriptors of pyrene cored dendrimers through quotient graph approach and its graph entropy measures","Journal of Nanomaterials","10.1155/2024/5482168"],
+[2024,"Hyers stability of AQC functional equation","Dynamics of Continuous, Discrete and Impulsive Systems, Series B",""],
+[2024,"Existence and controllability for second-order functional differential equations with infinite delay and random effects","International Journal of Differential Equations","10.1155/ijde/5541644"],
+[2024,"Numerical investigation of entropy generation on micropolar trihybrid nanofluid flow with blood as base fluid in a channel","Journal of Mathematics","10.1155/2024/9583109"],
+[2024,"The perfect score function and optimized weighted geometric operator for ranking single-valued neutrosophic numbers in the decision-making process","Journal of Mathematics","10.1155/2024/4116205"],
+[2024,"Numerical study of Maxwell nanofluid flow with MWCNT and SWCNT considering quartic autocatalytic reactions and Thompson-Troian slip mechanism","Discover Applied Sciences","10.1007/s42452-024-06243-z"],
+[2024,"Numerical study of unsteady thin film flow and heat transfer of power-law tetra hybrid nanofluid with velocity slip over a stretching sheet using engine oil","Discover Applied Sciences","10.1007/s42452-024-06439-3"],
+[2024,"Numerical study of unsteady thin film flow of power-law tetra hybrid nanofluid with velocity slip effect over a stretching sheet using sodium alginate as base fluid","Discover Applied Sciences","10.1007/s42452-024-06367-2"],
+[2024,"Prediction of properties of boron α-icosahedral nanosheet by bond-additive M-polynomial","Scientific Reports","10.1038/s41598-024-51642-2"],
+[2023,"Computation of neighborhood M-polynomial of cycloparaphenylene and its variants","ACS Omega","10.1021/acsomega.3c07294"],
+[2023,"A theoretical investigation of Caputo variable order fractional differential equations: existence, uniqueness, and stability analysis","Computational and Applied Mathematics","10.1007/s40314-023-02520-6"],
+[2023,"Numerical investigation of the finite thin film flow for hybrid nanofluid with kerosene oil as base fluid over a stretching surface along with the viscous dissipation and variable thermal conductivity effects","Journal of Mathematics","10.1155/2023/3763147"],
+[2023,"Topological space generated by edges neighborhoods of discrete topological graphs","European Chemical Bulletin","10.31838/ECB/2023.12.SI6.380"],
+[2023,"Different types of domination topological indices of some chemical drugs","European Chemical Bulletin","10.31838/ECB/2023.12.5.322"],
+[2023,"Certain topological indices of chemical interconnection networks","European Chemical Bulletin","10.31838/ECB/2023.12.S3.471"],
+[2023,"Degree-based topological descriptors of some derived graphs by using a novel polynomial","European Chemical Bulletin","10.31838/ECB/2023.12.S3.466"],
+[2023,"A perspective approach to study the valency-based irregular indices for benzenoid planar octahedron structures","Journal of Chemistry","10.1155/2023/5512724"],
+[2023,"Stability analysis of a new class of series type additive functional equation in Banach spaces: direct and fixed point techniques","Mathematics","10.3390/math11040887"],
+[2023,"Analysis of controllability of fractional functional random integroevolution equations with delay","Symmetry","10.3390/sym15020290"],
+[2023,"Analysis of the mathematical modelling of COVID-19 by using mild solution with delay Caputo operator","Symmetry","10.3390/sym15020286"],
+[2023,"Classical and fixed point approach to the stability analysis of a bilateral symmetric additive functional equation in fuzzy and random normed spaces","Mathematics","10.3390/math11030681"],
+[2023,"Analysis of fractional stochastic evolution equations by using Hilfer derivative of finite approximate controllability","AIMS Mathematics","10.3934/math.2023821"],
+[2023,"Controllability of fractional stochastic evolution inclusion via Hilfer derivative of fixed point theory","AIMS Mathematics","10.3934/math.20231014"],
+[2023,"On fourth leap Zagreb index of graphs","Discrete Mathematics, Algorithms and Applications","10.1142/S179383092250077X"],
+[2023,"Sharp upper bounds on forgotten and SK indices of cactus graph","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2022.2027605"],
+[2022,"A fuzzy fractional order approach to SIDARTHE epidemic model for COVID-19","Complexity","10.1155/2022/5468696"],
+[2022,"Distance-based structure characterization of PAMAM-related dendrimers nanoparticle","Journal of Nanomaterials","10.1155/2022/2911196"],
+[2022,"Dynamics of COVID-19 using SEIQR epidemic model","Journal of Mathematics","10.1155/2022/2138165"],
+[2022,"Prediction of thermal and energy transport of MHD Sutterby hybrid nanofluid flow with activation energy using Group Method of Data Handling (GMDH)","Computational and Applied Mathematics","10.1007/s40314-022-01995-z"],
+[2022,"Some properties of whole edge domination in graphs","Applied Mathematics & Information Sciences","10.18576/amis/160303"],
+[2022,"Strong total monophonic problems in product graphs, networks, and its computational complexity","Journal of Mathematics","10.1155/2022/6194734"],
+[2022,"The eccentric Zagreb indices for the subdivision of some graphs and their applications","Applied Mathematics & Information Sciences","10.18576/amis/160308"],
+[2022,"The Hn-edge domination in graphs","Information Sciences Letters","10.18576/isl/110503"],
+[2022,"The stability or instability of co-even domination in graphs","Applied Mathematics & Information Sciences","10.18576/amis/160309"],
+[2022,"Theoretical analysis of superphenalene using different kinds of VDB indices","Journal of Chemistry","10.1155/2022/5683644"],
+[2022,"Special intersection graph in the topological graphs","Preprint","",1],
+[2021,"Sombor index of some nanostructures","Journal of Prime Research in Mathematics",""],
+[2021,"Reciprocal leap indices of some wheel related graphs","Journal of Prime Research in Mathematics",""],
+[2021,"Leap Zagreb indices for the central graph of graph","Journal of Prime Research in Mathematics",""],
+[2021,"Distance and degree based topological polynomial and indices of X-level wheel graph","Journal of Prime Research in Mathematics",""],
+[2021,"Topological properties of graphene using ψk-polynomial","Proceedings of the Jangjeon Mathematical Society","10.17777/pjms2021.24.3.375"],
+[2021,"An improved fast error convergence topology for PDα-type fractional-order ILC","Journal of Interdisciplinary Mathematics","10.1080/09720502.2021.1984567"],
+[2021,"Closed formulas of topological properties for Remdesivir (C27H35N6O8P)","Chemical Methodologies","10.22034/chemm.2021.138611"],
+[2021,"Domination topological properties of carbidopa-levodopa used for treatment Parkinson's disease by using φp-polynomial","Eurasian Chemical Communications","10.22034/ecc.2021.295039.1203"],
+[2021,"HDR degree based indices and MhR-polynomial for the treatment of COVID-19","Biointerface Research in Applied Chemistry","10.33263/BRIAC126.72147225"],
+[2021,"On reciprocals leap indices of graphs","International Journal of Analysis and Applications","10.28924/2291-8639-19-2021-1"],
+[2021,"On reciprocal leap function of graph","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2021.1882154"],
+[2021,"On the ψk-polynomial of graph","Eurasian Chemical Communications","10.22034/ecc.2021.274069.1138"],
+[2021,"On topological aspects of silicate network using M-polynomial","Journal of Discrete Mathematical Sciences and Cryptography","10.1080/09720529.2021.1977486"],
+[2021,"Some new degree based topological indices of h-naphtalenic graph via M-polynomial approach","Eurasian Chemical Communications","10.22034/ecc.2021.300393.1223"],
+[2020,"An atlas of different distances sets polynomials of graphs of order at most six","International Journal of Mathematics and its Applications",""]];
+
+const REV=[["Combinatorial Chemistry and High Throughput Screening", 33], ["Discrete Mathematics, Algorithms and Applications", 13], ["Scientific Reports", 13], ["Partial Differential Equations in Applied Mathematics", 11], ["Eurasian Chemical Communications", 10], ["International Journal of Fuzzy Systems", 10], ["Plos One", 10], ["The European Physical Journal Plus", 9], ["Current Organic Chemistry", 7], ["Applied Artificial Intelligence", 4], ["Complex & Intelligent Systems", 4], ["Annals of Mathematics and Physics", 3], ["Automatika", 3], ["Dynamics of Continuous, Discrete and Impulsive Systems Series B: Applications and Algorithms", 3], ["Engineering and Technology Journal", 3], ["International Journal of Dynamics and Control", 3], ["Journal of Computational and Nonlinear Dynamics", 3], ["Journal of Function Spaces", 3], ["Biointerface Research in Applied Chemistry", 2], ["Circuits, Systems, and Signal Processing", 2], ["Discrete Applied Mathematics", 2], ["Electronic Journal of Graph Theory and Applications", 2], ["Gastroenterology Research and Practice", 2], ["Intelligent Automation and Soft Computing (Autosoft Journal)", 2], ["International Journal of Applied and Computational Mathematics", 2], ["International Transactions on Electrical Energy Systems", 2], ["Journal of Inequalities and Applications", 2], ["Journal of Intelligent & Fuzzy Systems", 2], ["MethodsX", 2], ["Special Matrices", 2], ["Twms Journal of Applied and Engineering Mathematics", 2], ["ACS Omega", 1], ["Advances in Mechanical Engineering", 1], ["American Journal of Applied Mathematics", 1], ["American Journal of Computational Mathematics", 1], ["Applied Engineering and Sustainable Developments (AESD)", 1], ["Applied Mathematics - A Journal of Chinese Universities", 1], ["Applied Mathematics and Information Sciences", 1], ["Asian Journal of Mathematics and Computer Research", 1], ["BMC Cardiovascular Disorders", 1], ["Chaos, Solitons & Fractals", 1], ["Complexity", 1], ["Engineering Science and Technology, an International Journal", 1], ["Fractal and Fractional", 1], ["IEEE Internet of Things Journal", 1], ["IEEE Transactions on Industrial Informatics", 1], ["International Journal of Mathematics and Mathematical Sciences", 1], ["International Journal of Physics Research and Applications", 1], ["Journal of Applied Mathematics", 1], ["Journal of Computational and Cognitive Engineering", 1], ["Journal of Experimental and Theoretical Artificial Intelligence", 1], ["Journal of Mathematical Sciences", 1], ["Journal of Mathematics", 1], ["Journal of Plant Science and Phytopathology", 1], ["Journal of Robotics", 1], ["Letters in Applied NanoBioScience", 1], ["Malaysian Journal of Mathematical Sciences", 1], ["Materials International", 1], ["Mathematical Methods in the Applied Sciences", 1], ["Ocean Engineering", 1], ["PLoS Neglected Tropical Diseases", 1], ["Proceedings of the Jangjeon Mathematical Society", 1], ["Social Network Analysis and Mining", 1], ["ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik", 1]];
+const PROF=[["Google Scholar","https://scholar.google.com/citations?user=fXSyb0sAAAAJ&hl=en"],["ORCID","https://orcid.org/0000-0002-5221-0574","0000-0002-5221-0574"],["Scopus","http://www.scopus.com/inward/authorDetails.url?authorID=57222957516","57222957516"],["ResearchGate","https://www.researchgate.net/profile/Ammar-Alsinai"],["Web of Science","https://www.webofscience.com/wos/author/rid/AAK-1025-2021","AAK-1025-2021"],["LinkedIn","https://www.linkedin.com/in/dr-ammar-alsinai-6930241b9/"],["Semantic Scholar","https://www.semanticscholar.org/author/Ammar-Alsinai/2332386467"],["Academia.edu","https://uni-mysore.academia.edu/AmmarAlsinai"]];
+
+
+const X={en:{bio1:"I am an applied mathematician working where graph theory, fractional calculus and control theory meet. I hold a Ph.D. in Mathematics from the University of Mysore, India, completed a postdoctoral position at Kuvempu University and a second doctorate in Applied Mathematics at C. V. Raman Global University.",bio2:"My recent work designs resilient controllers for fractional-order multi-agent systems: networks of drones, vehicles and smart-grid nodes that must reach consensus or containment despite time delays, faults and cyber attacks such as DoS and false data injection. Earlier work developed topological indices and graph polynomials for chemical and nanostructures, and models of epidemics such as COVID-19, dengue and hepatitis B.",bio3:"I have published more than 78 articles in Scopus and SCIE-indexed journals. I serve as an Academic Editor for the Journal of Mathematics (Wiley) and PLOS ONE, having handled over 72 manuscripts, and as a reviewer for more than 50 international journals. In teaching I aim to give students the tools to reach their goals, a love of learning and the habit of working together.",all:"All",shown:"publications shown",none:"No publications match.",pre:"Preprint",copied:"Email copied.",papers:"papers",showAll:"Show all publications",cvOk:"CV saved.",cvNo:"Download was not saved.",revAll:"Show all journals",revLess:"Show fewer"},
+ar:{bContact:"تواصل",pTitle:"الأبحاث في لمحة",fRgC:"استشهاد في ريسيرش جيت",fRgH:"مؤشر h في ريسيرش جيت",fH:"مؤشر h في سكوبس",fRev:"تحكيم علمي موثّق",pYear:"أبحاث سكوبس في كل سنة",ySrc:"أبحاث سكوبس في كل سنة، تشمل بحثين لم يُفهرسا بعد",src:"سكوبس وريسيرش جيت وويب أوف ساينس، نوفمبر 2026.",rIntro:"ستة مسارات بحثية مترابطة، من نظرية المخططات البحتة إلى التحكم الآمن في الشبكات الحقيقية. اضغط على أي مجال لعرض أبحاثه.",hSkills:"الأساليب والخبرات",pIntro:"المقالات والمسودات المسجلة في ORCID، الأحدث أولاً. ابحث بكلمة أو صفِّ حسب السنة.",sIntro:"محرر ومحكّم في مجلات دولية في الرياضيات والكيمياء والهندسة.",hEdRoles:"المهام التحريرية",hReview:"التحكيم حسب المجلة",rSrc:"موثّقة في ويب أوف ساينس.",revAll:"عرض كل المجلات",revLess:"عرض أقل",e3:"محرر أكاديمي ومحكّم",e3b:"Journal of Mathematics (وايلي) وPLOS ONE وأكثر من 50 مجلة",d2b:"جامعة ميسور، الهند. المشرفان: أنور الوردي، ن. د. سونر",papers:"بحث","e1b": "قسم علوم الحاسب، كليات عنيزة، السعودية", "vPos": "أستاذ مساعد، كليات عنيزة (منذ 2024)", "e4": "محاضر / أستاذ مساعد زائر", "e4b": "جامعة لاهور، فرع سرغودا، باكستان. شاركت في الإشراف على أكثر من 8 رسائل ماجستير", "e5": "محاضر رياضيات", "e5b": "الجامعة الوطنية، اليمن", "e6": "معلم رياضيات وفيزياء", "e6b": "مدرسة المقداد الثانوية، إب، اليمن", "aw": "الجوائز", "e7": "جائزة أفضل معلم رياضيات، 2022", "e7b": "منح الحكومة اليمنية (ICCR الهند) لدراسة الماجستير والدكتوراه في الهند", "d4": "دبلوم دراسات عليا في التخطيط والإشراف التربوي", "vLang": "العربية، الإنجليزية، الهندية", "bCv": "تحميل السيرة الذاتية", "bCv2": "تحميل السيرة الذاتية كاملة (PDF)", "bCvN": "السيرة", "cvOk": "تم حفظ السيرة الذاتية.", "cvNo": "لم يتم الحفظ.",ongo:"مستمر",showAll:"عرض كل المنشورات"}};
+Object.assign(T.ar,X.ar);T.en=Object.assign(T.en||{},X.en);
+const COL=["var(--ind)","var(--teal)","var(--ver)","#2f8f5b","var(--amb)","#b8326e"];
+const SK=["Spectral graph theory","Algebraic graph theory","Domination in graphs","Topological indices","Graph entropy","Caputo derivative","Hilfer derivative","Fractional differential equations","Stochastic differential equations","Delay differential equations","Ulam–Hyers stability","Adaptive control","Sliding mode control","Event-triggered control","Fuzzy & neural control","Multi-agent systems","Nonlinear dynamics","Epidemic modelling"];
+const HT={en:["Multi-agent systems","Fractional calculus","Graph theory","Control theory"],ar:["الأنظمة متعددة الوكلاء","التفاضل والتكامل الكسري","نظرية المخططات","نظرية التحكم"]};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EN={};document.querySelectorAll("[data-i]").forEach(e=>EN[e.dataset.i]=e.innerHTML||T.en[e.dataset.i]||"");
+let lang="en",yr="all",more=false,revAll=false;
+try{lang=localStorage.getItem("aa-lang")||"en"}catch(e){}
+const t=k=>(lang==="ar"&&T.ar[k])||T.en[k]||EN[k]||k;
+const $=id=>document.getElementById(id);
+
+const SC={2021:13,2022:10,2023:12,2024:12,2025:15,2026:17};
+const YEARS=Object.keys(SC).map(Number);
+const cnt=YEARS.map(y=>SC[y]);
+const mx=Math.max(...cnt);
+
+function renderStatic(){
+ $("ybars").innerHTML=YEARS.map((y,i)=>`<div class="col${y===2026?" now":""}"><b>${cnt[i]}</b><i style="height:${cnt[i]/mx*100}%"></i></div>`).join("").replace(/<b>(\d+)<\/b><i style="height:([\d.]+)%">/g,(m,n,h)=>`<b>${n}</b><i style="height:calc(${h}% - 26px)">`);
+ $("ylab").innerHTML=YEARS.map(y=>`<span>${y}</span>`).join("");
+ $("sbars").innerHTML=YEARS.map((y,i)=>`<i class="${y===2026?"now":""}" style="height:${Math.max(6,cnt[i]/mx*100)}%" title="${y}: ${cnt[i]}"></i>`).join("");
+ $("syrs").innerHTML=YEARS.map(y=>`<span>${String(y).slice(2)}</span>`).join("");
+ $("skills").innerHTML=SK.map(s=>`<li dir="ltr">${s}</li>`).join("");
+}
+const RX={mas:/multi-?agent|consensus|containment|platoon|\bformation|\bUAV|smart grid|microgrid|sliding mode|\bILC\b/i,frac:/fraction|Caputo|Hilfer|Riemann/i,sec:/attack|\bDoS\b|resilien|fault|Byzantine|secure|cyber|event-trigger|event-based|hostile/i,graph:/graph|\bind(?:ex|ices)\b|polynomial|domination|Zagreb|dendrimer|topological|structur|descriptor/i,de:/differential equation|functional equation|evolution (?:equation|inclusion)|integroevolution|Ulam|Hyers|existence|controllability|impulsive|mild solution/i,model:/epidemic|modell?ing|dengue|hepatitis|\bgene\b|nanofluid|nano-material|\bflow\b|decision-making/i};
+const AT=PUBS.map(p=>Object.keys(RX).filter(k=>RX[k].test(p[1])));
+const inArea=k=>PUBS.filter((p,i)=>AT[i].includes(k));
+Object.assign(T.en,{apNew:"newest first",apClose:"Close"});Object.assign(T.ar,{apNew:"الأحدث أولاً",apClose:"إغلاق"});
+const nP=n=>lang==="ar"?`${n} ${n>=3&&n<=10?"أبحاث":"بحثاً"}`:`${n} paper${n===1?"":"s"}`;
+const glyph=k=>`<svg viewBox="0 0 56 40" aria-hidden="true" style="stroke:#fff;stroke-width:2.4;fill:#fff;stroke-linecap:round;stroke-linejoin:round">${GLY[k].replace(/class="[fad]"/g,'')}</svg>`;
+function renderAreas(){const arw=lang==="ar"?"←":"→";$("areas").innerHTML=AREAS.map((a,i)=>{const [h,p]=a[lang];return `<div class="area" style="--c:${COL[i]}"><div class="g">${glyph(a.k)}</div><h3><button type="button" class="open" data-k="${a.k}" aria-haspopup="dialog">${h}</button></h3><p>${p}</p><span class="cnt">${nP(inArea(a.k).length)} <span aria-hidden="true">${arw}</span></span></div>`}).join("")}
+function openArea(k){const i=AREAS.findIndex(a=>a.k===k),L=inArea(k),d=$("ap");d.style.setProperty("--c",COL[i]);
+ d.innerHTML=`<div class="apw"><div class="aph"><div class="g">${glyph(k)}</div><div class="apt"><h3 id="apt">${AREAS[i][lang][0]}</h3><p>${nP(L.length)} · ${t("apNew")}</p></div><button type="button" class="x" id="apx" aria-label="${t("apClose")}">×</button></div><ol class="apl">${L.map(p=>`<li><span class="yr">${p[0]}</span><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2])}${p[4]?`<span class="tag">${t("pre")}</span>`:""}</div></div>${p[3]?`<a class="doi" href="https://doi.org/${esc(p[3])}" target="_blank" rel="noopener">DOI ↗</a>`:"<span></span>"}</li>`).join("")}</ol></div>`;
+ if(!d.open)d.showModal();d.querySelector(".apl").scrollTop=0}
+$("areas").addEventListener("click",e=>{const b=e.target.closest(".open");if(b)openArea(b.dataset.k)});
+$("ap").addEventListener("click",e=>{const d=$("ap");if(e.target===d||e.target.closest("#apx"))d.close()});
+function renderChips(){const opts=["all",2026,2025,2024,2023,2022,2021,"≤2020"];$("chips").innerHTML=opts.map(o=>`<button type="button" class="chip" data-y="${o}" aria-pressed="${String(o)===String(yr)}">${o==="all"?t("all"):o}</button>`).join("")}
+function renderPubs(){const q=$("q").value.trim().toLowerCase();const f=PUBS.filter(p=>(yr==="all"||(yr==="≤2020"?p[0]<=2020:String(p[0])===yr))&&(!q||(p[1]+" "+p[2]).toLowerCase().includes(q)));
+ const lim=!more&&yr==="all"&&!q;const g0=lim?f.slice(0,12):f;const groups=[];for(const p of g0){let g=groups[groups.length-1];if(!g||g.y!==p[0])groups.push(g={y:p[0],items:[]});g.items.push(p)}
+ $("list").innerHTML=groups.map(g=>`<div class="yg"><div class="y">${g.y}</div><div>${g.items.map(p=>`<div class="pub"><div><div class="t" dir="ltr">${esc(p[1])}</div><div class="j" dir="ltr">${esc(p[2])}${p[4]?`<span class="tag">${t("pre")}</span>`:""}</div></div>${p[3]?`<a class="doi" href="https://doi.org/${esc(p[3])}">DOI ↗</a>`:"<span></span>"}</div>`).join("")}</div></div>`).join("")||`<p class="empty">${t("none")}</p>`;
+ $("count").textContent=`${g0.length} / ${f.length} ${t("shown")}`;$("morebox").innerHTML=lim&&f.length>12?`<button type="button" class="btn pri" id="more">${t("showAll")} (${f.length})</button>`:""}
+function renderRows(){const m=Math.max(...REV.map(r=>r[1]));const list=revAll?REV:REV.slice(0,10);$("rows").innerHTML=list.map(r=>`<div class="row"><span dir="ltr" style="text-align:start">${esc(r[0])}</span><div class="bar"><i style="width:${Math.max(3,r[1]/m*100)}%"></i></div><span class="n">${r[1]}</span></div>`).join("");$("revmore").innerHTML=`<button type="button" class="btn" id="revbtn">${revAll?t("revLess"):t("revAll")+" ("+REV.length+")"}</button>`}
+$("prof").innerHTML=PROF.map(p=>`<a href="${p[1]}"><span>${p[0]}</span><small>${p[2]||"↗"}</small></a>`).join("");
+
+function applyLang(){const ar=lang==="ar";document.documentElement.lang=lang;document.documentElement.dir=ar?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.innerHTML=ar&&T.ar[k]?T.ar[k]:(EN[k]||T.en[k]||"")});
+ $("q").placeholder=ar?T.ar.phSearch:"Search titles and journals";
+ $("htags").innerHTML=HT[lang].map(x=>`<li>${x}</li>`).join("");
+ $("ptot").textContent=lang==="ar"?"79 بحثاً، منها 2 قيد الفهرسة":"79 papers, 2 awaiting indexing";
+ const b=$("lang");b.textContent=ar?"English":"العربية";b.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");
+ document.title=ar?"د. عمار الصناعي":"Dr. Ammar Alsinai";
+ renderAreas();renderChips();renderPubs();renderRows()}
+
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("aa-lang",lang)}catch(e){}applyLang();draw()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;yr=b.dataset.y;renderChips();renderPubs()});
+$("q").addEventListener("input",renderPubs);
+$("revmore").addEventListener("click",e=>{if(e.target.id==="revbtn"){revAll=!revAll;renderRows()}});
+$("morebox").addEventListener("click",e=>{if(e.target.id==="more"){more=true;renderPubs()}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("aliiammar1985@gmail.com");$("copied").textContent=t("copied")}catch(e){const r=document.createRange();r.selectNodeContents($("em"));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+renderStatic();applyLang();
+let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}})();
+document.querySelectorAll(".cvbtn").forEach(a=>a.addEventListener("click",async ev=>{if(!dl)return;ev.preventDefault();const m=$("cvmsg");try{const r=await fetch("Ammar_Alsinai_CV.pdf");const b=await r.blob();await dl.save({filename:"Ammar_Alsinai_CV.pdf",data:b});m.textContent=t("cvOk")}catch(e){if(e&&e.code==="declined"){m.textContent=t("cvNo")}else{window.open(a.href,"_blank","noopener")}}}));
+
+/* hero network: leaders span a hull, followers converge inside it */
+const s=$("net"),host=s.parentElement;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const L=[[.58,.16],[.93,.22],[.97,.78],[.66,.88]];
+const N=26;
+const F=Array.from({length:N},()=>({x:.45+rnd()*.55,y:rnd()}));
+const G=F.map(()=>{const w=L.map(()=>rnd()+.05),z=w.reduce((a,b)=>a+b);return[w.reduce((a,v,i)=>a+v*L[i][0],0)/z,w.reduce((a,v,i)=>a+v*L[i][1],0)/z]});
+const E=[];F.forEach((f,i)=>{E.push([i,(i+1)%N]);if(i%4===0)E.push([i,(i+7)%N]);if(i%6===0)E.push([i,-1-(i/6|0)%4])});
+const BG=Array.from({length:40},()=>[rnd(),rnd(),rnd()]);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let k=reduce?.8:0,dir=1;
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const rtl=document.documentElement.dir==="rtl";const narrow=W<900;
+ const X=x=>{let v=narrow?x*W:x*W;return rtl?W-v:v},Y=y=>(narrow?.05+y*.45:.08+y*.84)*H;
+ const e=1-Math.pow(1-k,3);const P=F.map((f,i)=>[f.x+(G[i][0]-f.x)*e,f.y+(G[i][1]-f.y)*e]);
+ const pt=id=>id<0?L[-1-id]:P[id];
+ let h=BG.map(b=>`<circle cx="${X(b[0])}" cy="${b[1]*H}" r="${1+b[2]*1.6}" fill="#7fe0e7" opacity="${.12+b[2]*.2}"/>`).join("");
+ h+=`<path d="${L.map((p,i)=>(i?"L":"M")+X(p[0])+" "+Y(p[1])).join("")}Z" fill="rgba(239,90,67,.07)" stroke="#ef5a43" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="6 7"/>`;
+ h+=E.map(([a,b])=>{const p=pt(a),q=pt(b);return `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="#6fb3c4" stroke-opacity=".22" stroke-width="1"/>`}).join("");
+ h+=P.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#bfe9ee" fill-opacity=".75"/>`).join("");
+ h+=L.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="12" fill="#ef5a43" fill-opacity=".18"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6.5" fill="#ef5a43" stroke="#ffd2c8" stroke-width="1.5"/>`).join("");
+ s.innerHTML=h}
+const ro=new ResizeObserver(draw);ro.observe(host);
+if(!reduce){let last=performance.now(),hold=0;const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(hold>0){hold-=dt;if(hold<=0)dir=-dir}else{k+=dir*dt/6;if(k>=1){k=1;hold=3}if(k<=0){k=0;hold=1}}
+ draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+}
+</script>
+</body>
+</html>
