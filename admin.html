@@ -123,15 +123,16 @@ ol.steps li{margin-bottom:6px}
 <section id="news" hidden>
   <div class="card">
     <h2 id="nH">خبر جديد</h2>
-    <p class="sub">مثل قبول بحث، أو مشاركة في مؤتمر، أو محاضرة، أو جائزة. اكتب بالعربية، ويمكنك إضافة نسخة إنجليزية لزوار الموقع بالإنجليزية. إذا تركت الإنجليزية فارغة يظهر النص العربي في النسختين.</p>
+    <p class="sub">مثل قبول بحث، أو مشاركة في مؤتمر، أو محاضرة، أو جائزة. الخبر يمكن أن يكون صورة، أو نصاً، أو رابطاً، أو كلها معاً. اكتب بالعربية، ويمكنك إضافة نسخة إنجليزية لزوار الموقع بالإنجليزية؛ إذا تركتها فارغة يظهر النص العربي في النسختين.</p>
     <div class="row">
       <div class="f"><label for="nType">نوع الخبر</label><select id="nType"></select></div>
       <div class="f"><label for="nDate">التاريخ</label><input id="nDate" type="date" dir="ltr"></div>
     </div>
-    <div class="f"><label for="nTar">العنوان بالعربية</label><input id="nTar"></div>
+    <div class="f"><label for="nTar">العنوان بالعربية (اختياري)</label><input id="nTar"></div>
     <div class="f"><label for="nXar">التفاصيل بالعربية (اختياري)</label><textarea id="nXar"></textarea></div>
     <div class="f"><label for="nTen">العنوان بالإنجليزية (اختياري)</label><input id="nTen" dir="ltr"></div>
     <div class="f"><label for="nXen">التفاصيل بالإنجليزية (اختياري)</label><textarea id="nXen" dir="ltr"></textarea></div>
+    <div class="f"><label for="nImg">صورة (اختياري)</label><input id="nImg" type="file" accept="image/*"><div id="nImgPrev"></div><p class="hint">تُصغَّر الصور الكبيرة تلقائياً قبل رفعها.</p></div>
     <div class="f"><label for="nUrl">رابط (اختياري)، مثل رابط البحث أو صفحة المؤتمر</label><input id="nUrl" dir="ltr" placeholder="https://"></div>
     <div class="acts"><button type="button" class="btn pri" id="bNews">نشر الخبر</button><button type="button" class="btn" id="bNewsX" hidden>إلغاء التعديل</button></div>
   </div>
@@ -297,22 +298,40 @@ const NT={accepted:"قبول بحث",paper:"بحث جديد",conf:"مؤتمر",t
 $("nType").innerHTML=Object.keys(NT).map(k=>`<option value="${k}">${NT[k]}</option>`).join("");
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const nKey=n=>JSON.stringify([n.d,n.t]);
-let NEDIT=null;
-function resetNews(){NEDIT=null;["nTar","nXar","nTen","nXen","nUrl"].forEach(i=>$(i).value="");$("nType").value="accepted";$("nDate").value=today();$("nH").textContent="خبر جديد";$("bNews").textContent="نشر الخبر";$("bNewsX").hidden=true}
-function renderNewsList(){const N=D.news||[];$("newsList").innerHTML=N.map((n,i)=>`<div class="it"><span class="y" dir="ltr" style="font-size:13px">${esc(n.d||"")}</span><div><div class="t" dir="auto">${esc((n.t||{}).ar||(n.t||{}).en||"")}</div><div><span class="tag">${NT[n.type]||"خبر"}</span>${n.url?'<span class="tag" dir="ltr">link</span>':""}</div></div><div class="b"><button type="button" class="btn sm" data-ne="${i}">تعديل</button><button type="button" class="btn sm red" data-nd="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد أخبار بعد. القسم مخفي في الموقع حتى تنشر أول خبر.</p>'}
+let NEDIT=null,NRM=false,NURL="";
+function nPrev(){if(NURL){URL.revokeObjectURL(NURL);NURL=""}const f=$("nImg").files[0],cur=NEDIT&&!NRM?NEDIT.img:"";const src=f?(NURL=URL.createObjectURL(f)):(cur||"");$("nImgPrev").innerHTML=src?`<div style="display:flex;gap:12px;align-items:center;margin-top:10px"><img src="${esc(src)}" alt="" style="width:128px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--rule)"><button type="button" class="btn sm red" id="nImgRm">إزالة الصورة</button></div>`:""}
+$("nImg").addEventListener("change",()=>{NRM=false;nPrev()});
+$("nImgPrev").addEventListener("click",e=>{if(e.target.id==="nImgRm"){$("nImg").value="";NRM=true;nPrev()}});
+async function uploadImage(f){
+ const bmp=await createImageBitmap(f).catch(()=>null);
+ if(!bmp){const e=new Error("صيغة الصورة غير مدعومة. استخدم صورة JPG أو PNG.");e.status=-1;throw e}
+ let blob=f,ext=(f.name.split(".").pop()||"").toLowerCase();
+ if(!["jpg","jpeg","png","webp","gif"].includes(ext)||Math.max(bmp.width,bmp.height)>1600||f.size>1.5e6){
+  const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));ext="jpg"}
+ const path=`images/news/${new Date().toISOString().replace(/[-:T]/g,"").slice(0,14)}-${Math.random().toString(36).slice(2,6)}.${ext}`;
+ await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Add news image",content:b64(new Uint8Array(await blob.arrayBuffer())),branch:BR})});
+ return path}
+function resetNews(){NEDIT=null;NRM=false;$("nImg").value="";["nTar","nXar","nTen","nXen","nUrl"].forEach(i=>$(i).value="");$("nType").value="accepted";$("nDate").value=today();$("nH").textContent="خبر جديد";$("bNews").textContent="نشر الخبر";$("bNewsX").hidden=true;nPrev()}
+function renderNewsList(){const N=D.news||[];$("newsList").innerHTML=N.map((n,i)=>`<div class="it"><span class="y" dir="ltr" style="font-size:13px">${esc(n.d||"")}</span><div>${n.img?`<img src="${esc(n.img)}" alt="" style="width:96px;height:60px;object-fit:cover;border-radius:8px;float:left;margin-inline-start:10px">`:""}<div class="t" dir="auto">${esc((n.t||{}).ar||(n.t||{}).en||((n.x||{}).ar||(n.x||{}).en||"").slice(0,90)||(n.img?"صورة":n.url||""))}</div><div><span class="tag">${NT[n.type]||"خبر"}</span>${n.url?'<span class="tag" dir="ltr">link</span>':""}</div></div><div class="b"><button type="button" class="btn sm" data-ne="${i}">تعديل</button><button type="button" class="btn sm red" data-nd="${i}">حذف</button></div></div>`).join("")||'<p class="hint">لا توجد أخبار بعد. القسم مخفي في الموقع حتى تنشر أول خبر.</p>'}
 $("bNews").addEventListener("click",async()=>{
  const g=i=>$(i).value.trim(),was=NEDIT;
  const n={d:g("nDate")||(was?was.d:today()),type:$("nType").value,t:{},x:{}};
  if(g("nTar"))n.t.ar=g("nTar");if(g("nTen"))n.t.en=g("nTen");if(g("nXar"))n.x.ar=g("nXar");if(g("nXen"))n.x.en=g("nXen");
  const u=g("nUrl");if(u){if(!/^https?:\/\//i.test(u)){toast("الرابط يجب أن يبدأ بـ https://","err");return}n.url=u}
- if(!n.t.ar&&!n.t.en){toast("اكتب عنوان الخبر.","err");return}
+ const file=$("nImg").files[0];let img=was&&!NRM?was.img:"";
+ if(!n.t.ar&&!n.t.en&&!Object.keys(n.x).length&&!file&&!img&&!n.url){toast("أضف عنواناً أو نصاً أو صورة أو رابطاً.","err");return}
  if(!Object.keys(n.x).length)delete n.x;
- const ok=await commit(was?"Edit news":"Add news: "+(n.t.en||n.t.ar).slice(0,60),data=>{data.news=data.news||[];if(was){const i=data.news.findIndex(q=>nKey(q)===nKey(was));if(i<0){toast("لم أجد الخبر الأصلي. ربما حُذف.","err");return false}data.news[i]=n}else data.news.unshift(n);data.news.sort((a,b)=>String(b.d).localeCompare(String(a.d)))});
+ if(file){if(!TOKEN){toast("أضف مفتاح GitHub أولاً من تبويب «الإعداد».","err");show("setup");return}
+  busy(true);try{img=await uploadImage(file)}catch(e){toast(e.status===-1?e.message:errMsg(e),"err");busy(false);return}busy(false)}
+ if(img)n.img=img;
+ const ok=await commit(was?"Edit news":"Add news: "+(n.t.en||n.t.ar||(n.img?"image":"link")).slice(0,60),data=>{data.news=data.news||[];if(was){const i=data.news.findIndex(q=>nKey(q)===nKey(was));if(i<0){toast("لم أجد الخبر الأصلي. ربما حُذف.","err");return false}data.news[i]=n}else data.news.unshift(n);data.news.sort((a,b)=>String(b.d).localeCompare(String(a.d)))});
  if(ok)resetNews()});
 $("bNewsX").addEventListener("click",resetNews);
 $("newsList").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.ne){const n=D.news[+b.dataset.ne];NEDIT=n;$("nType").value=NT[n.type]?n.type:"other";$("nDate").value=/^\d{4}-\d{2}-\d{2}$/.test(n.d||"")?n.d:"";$("nTar").value=(n.t||{}).ar||"";$("nTen").value=(n.t||{}).en||"";$("nXar").value=(n.x||{}).ar||"";$("nXen").value=(n.x||{}).en||"";$("nUrl").value=n.url||"";$("nH").textContent="تعديل خبر";$("bNews").textContent="حفظ التعديل";$("bNewsX").hidden=false;window.scrollTo(0,0);return}
+ if(b.dataset.ne){const n=D.news[+b.dataset.ne];NEDIT=n;$("nType").value=NT[n.type]?n.type:"other";$("nDate").value=/^\d{4}-\d{2}-\d{2}$/.test(n.d||"")?n.d:"";$("nTar").value=(n.t||{}).ar||"";$("nTen").value=(n.t||{}).en||"";$("nXar").value=(n.x||{}).ar||"";$("nXen").value=(n.x||{}).en||"";$("nUrl").value=n.url||"";NRM=false;$("nImg").value="";nPrev();$("nH").textContent="تعديل خبر";$("bNews").textContent="حفظ التعديل";$("bNewsX").hidden=false;window.scrollTo(0,0);return}
  if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="تأكيد الحذف؟";setTimeout(()=>{b.classList.remove("sure");b.textContent="حذف"},4000);return}
  const n=D.news[+b.dataset.nd];
  await commit("Remove news",data=>{const i=(data.news||[]).findIndex(q=>nKey(q)===nKey(n));if(i<0)return false;data.news.splice(i,1)})});
