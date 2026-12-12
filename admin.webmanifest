@@ -1,0 +1,19 @@
+{
+  "id": "/admin.html",
+  "name": "لوحة إدارة موقع alsinai.com",
+  "short_name": "إدارة الموقع",
+  "description": "لوحة إدارة موقع د. عمار الصناعي: إضافة الأبحاث والأخبار وتعديل المحتوى.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/admin.html",
+  "scope": "/admin.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f7f4",
+  "theme_color": "#0a1c2a",
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

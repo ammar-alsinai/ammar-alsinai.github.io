@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#08291c">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dr. Alsinai">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Dr. Ammar Alsinai</title>
 <meta name="claude:search" content="Personal academic home page of an applied mathematician, with a profile, research areas, a searchable publication list, editorial service and experience. Visitors can click a research area card to see its related papers in a pop-up list, filter publications by year, switch between English and Arabic and download the CV. It looks like a modern scholar's website with an animated network hero and coloured section bands. Also called a faculty page, researcher portfolio or academic CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,16 +383,30 @@ footer p{color:#b5d1c1;margin:0 0 18px}
     <p><a id="mailto" href="#" style="color:#7fe0e7" data-i="bMail">Open in mail app</a></p>
     <div class="phone" id="phoneBox"><a id="tel" href="#" dir="ltr"></a><a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="3"/></svg><span data-i="bWa">Chat on WhatsApp</span></a></div>
     <a class="btn pri cvbtn" href="Ammar_Alsinai_CV.pdf" target="_blank" rel="noopener" style="margin-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg><span data-i="bCv2">Download full CV (PDF)</span></a>
+    <button class="btn" id="inst" type="button" hidden style="margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7m0 0l-3-3m3 3l3-3M10 18.5h4"/></svg><span data-i="bInst">Install the app</span></button>
+    <p id="insthint" hidden data-i="iosHint" style="font-size:14px;color:#cfe9dc;margin:10px 0 0;max-width:34em">On iPhone or iPad: open this page in Safari, tap the Share button, then choose “Add to Home Screen”.</p>
     <div id="cvmsg" aria-live="polite" style="font-size:13.5px;color:#8fe3b4;min-height:1.4em;margin-top:8px"></div>
   </div>
   <div>
     <h2 data-i="hProfiles">Profiles</h2>
     <div class="prof" id="prof"></div>
   </div>
-  <p class="copy">© 2026 Ammar Alsinai</p>
+  <p class="copy">© 2026 Ammar Alsinai · <a href="/privacy.html" style="color:inherit" data-i="bPriv">Privacy policy</a></p>
 </div></footer>
 <a class="wafab" id="wafab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="3"/></svg><span data-i="waFab">WhatsApp</span></a>
 
+<script>
+/* app install button + offline support */
+(()=>{let ev=null;const $i=id=>document.getElementById(id);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!standalone&&ios)$i("inst").hidden=false;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!standalone)$i("inst").hidden=false});
+addEventListener("appinstalled",()=>{ev=null;$i("inst").hidden=true;$i("insthint").hidden=true});
+$i("inst").addEventListener("click",async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;$i("inst").hidden=true}else{$i("insthint").hidden=!$i("insthint").hidden}});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+})();
+</script>
 <script>
 function start(){
 const D=window.SITE;
@@ -444,7 +467,7 @@ $("areas").addEventListener("click",e=>{const b=e.target.closest(".open");if(b)o
 $("ap").addEventListener("click",e=>{const d=$("ap");if(e.target===d||e.target.closest("#apx"))d.close()});
 const NEWS=(D.news||[]).slice().sort((a,b)=>String(b.d).localeCompare(String(a.d)));
 Object.assign(T.en,{nAll:"Show all news",nLess:"Show less",nMore:"Read more",nHide:"Show less",nGo:"Open link ↗",ty_paper:"New paper",ty_accepted:"Paper accepted",ty_conf:"Conference",ty_talk:"Talk",ty_award:"Award",ty_other:"News"});
-Object.assign(T.ar,{bWa:"محادثة عبر واتساب",waFab:"واتساب",nNews:"الأخبار",hNews:"آخر الأخبار",nIntro:"أحدث الأبحاث المقبولة والمؤتمرات وأنشطة البحث الأخرى.",nAll:"عرض كل الأخبار",nLess:"عرض أقل",nMore:"اقرأ المزيد",nHide:"إخفاء",nGo:"فتح الرابط ↗",ty_paper:"بحث جديد",ty_accepted:"قبول بحث",ty_conf:"مؤتمر",ty_talk:"محاضرة",ty_award:"جائزة",ty_other:"خبر"});
+Object.assign(T.ar,{bPriv:"سياسة الخصوصية",bInst:"ثبّت التطبيق",iosHint:"على الآيفون أو الآيباد: افتح هذه الصفحة في Safari، واضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",bWa:"محادثة عبر واتساب",waFab:"واتساب",nNews:"الأخبار",hNews:"آخر الأخبار",nIntro:"أحدث الأبحاث المقبولة والمؤتمرات وأنشطة البحث الأخرى.",nAll:"عرض كل الأخبار",nLess:"عرض أقل",nMore:"اقرأ المزيد",nHide:"إخفاء",nGo:"فتح الرابط ↗",ty_paper:"بحث جديد",ty_accepted:"قبول بحث",ty_conf:"مؤتمر",ty_talk:"محاضرة",ty_award:"جائزة",ty_other:"خبر"});
 const NC={paper:"var(--teal)",accepted:"#2f8f5b",conf:"var(--ind)",talk:"var(--ver)",award:"var(--amb)",other:"#64748b"};
 let newsAll=false;
 const pick=o=>o?((lang==="ar"?(o.ar||o.en):(o.en||o.ar))||""):"";

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/admin.webmanifest">
+<meta name="theme-color" content="#0a1c2a">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-192.png">
+<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إدارة الموقع">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>لوحة إدارة الموقع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +25,9 @@ header{background:linear-gradient(120deg,#0a1c2a,#0d3644);color:#fff}
 header .w{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-block:18px}
 header h1{margin:0 0 0 auto;font-size:22px}
 header a{color:#7fe0e7;font-weight:600}
+#inst{min-height:36px;padding:0 14px;border:1.5px solid #7fe0e7;border-radius:999px;background:none;color:#7fe0e7;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+#inst[hidden],#insthint[hidden]{display:none}
+#insthint{flex-basis:100%;margin:0;font-size:14px;color:#cfe9f0}
 #conn{font-size:13.5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
 #conn.on{background:#1f6f4a}
 nav{background:var(--card);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
@@ -103,6 +114,8 @@ ol.steps li{margin-bottom:6px}
   <h1>لوحة إدارة الموقع</h1>
   <span id="conn">غير متصل</span>
   <a href="./" target="_blank" rel="noopener">عرض الموقع ↗</a>
+  <button type="button" id="inst" hidden>ثبّت اللوحة كتطبيق</button>
+  <p id="insthint" hidden>على الآيفون أو الآيباد: افتح هذه الصفحة في Safari، واضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
 </div></header>
 <nav><div class="w" role="tablist">
   <button type="button" role="tab" data-tab="add">بحث جديد</button>
@@ -533,6 +546,17 @@ function renderAll(){
  catch(e){$("loading").textContent="تعذّر تحميل بيانات الموقع من GitHub. حدّث الصفحة بعد قليل. ("+e.message+")"}
 })();
 }
+</script>
+<script>
+(()=>{let ev=null;const $i=id=>document.getElementById(id);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!standalone&&ios)$i("inst").hidden=false;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(!standalone)$i("inst").hidden=false});
+addEventListener("appinstalled",()=>{ev=null;$i("inst").hidden=true;$i("insthint").hidden=true});
+$i("inst").addEventListener("click",async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;$i("inst").hidden=true}else{$i("insthint").hidden=!$i("insthint").hidden}});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+})();
 </script>
 </body>
 </html>
