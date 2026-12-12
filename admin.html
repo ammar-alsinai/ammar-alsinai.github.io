@@ -67,8 +67,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .yrs .f{margin:0}
 ol.steps{margin:0 0 18px;padding-inline-start:22px}
 ol.steps li{margin-bottom:6px}
-#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:620px;margin:0 auto;padding:14px 18px;border-radius:14px;color:#fff;background:var(--deep);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-weight:500;transform:translateY(140%);transition:transform .25s;z-index:20}
-#toast.show{transform:none}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:620px;margin:0 auto;padding:14px 18px;border-radius:14px;color:#fff;background:var(--deep);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-weight:500;transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .25s,visibility .25s;z-index:20}
+#toast.show{transform:none;visibility:visible}
 #toast.ok{background:var(--ok)}#toast.err{background:var(--err)}
 [dir=ltr]{text-align:left}
 @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.areas{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:44px minmax(0,1fr)}.it .b{grid-column:2}}
